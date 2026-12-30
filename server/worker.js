@@ -72,12 +72,7 @@ async function ensureSchema() {
   await ex(`CREATE TABLE IF NOT EXISTS msgs(id TEXT PRIMARY KEY, chat TEXT, data TEXT, created INTEGER)`);
   await ex(`CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY, data TEXT)`);
   await ex(`CREATE TABLE IF NOT EXISTS changes(v INTEGER PRIMARY KEY AUTOINCREMENT, k TEXT, id TEXT)`);
-  if ((await kvGet('site')) === null) {
-    await kvSet('site', { welcome: 'سلام {name} عزیز؛ به **جهان چهارم** خوش آمدی 🌍\nشناسهٔ تو: {id}\nاین گفتگو مرکز **اعلان‌های برنامه** است.', adminPhraseHash: (env.ADMIN_PHRASE_HASH || ADMIN_PHRASE_HASH), earnCap: 4, aiPerMin: 3, aiPerDay: 90, v: 3 });
-    await kvSet('seq', 1); await kvSet('attacks', []);
-    await bump('site', 'site');
-  }
-  await seedServer();
+  await ex(`CREATE TABLE IF NOT EXISTS userdata(uid TEXT PRIMARY KEY, uc TEXT, folders TEXT)`);
 }
 
 /* ---------- قواعد مشترک (پورت شده از کلاینت) ---------- */
@@ -143,9 +138,11 @@ async function loadDB() {
   const chats = (await q('SELECT data FROM chats')).map(r => p(r.data));
   const msgs = (await q('SELECT id, data FROM msgs')).map(r => ({ ...p(r.data) }));
   const reports = (await q('SELECT data FROM reports')).map(r => p(r.data));
+  const db2 = { devices: {}, folders: {}, uc: {} };
+  for (const r of await q('SELECT uid, uc, folders FROM userdata')) { if (r.uc) db2.uc[r.uid] = p(r.uc); if (r.folders) db2.folders[r.uid] = p(r.folders); }
   const [site, attacks, seq] = await Promise.all([kvGet('site'), kvGet('attacks', []), kvGet('seq', 1)]);
   const version = await curVersion();
-  dbCache = { users, chats, messages: msgs, reports, site, attacks, version, seq, devices: {}, folders: {}, uc: {}, sessions: [] };
+  dbCache = { users, chats, messages: msgs, reports, site, attacks, version, seq, devices: {}, folders: db2.folders, uc: db2.uc, sessions: [] };
   return dbCache;
 }
 async function nextMsgId() {
@@ -236,7 +233,7 @@ function stateFor(db, me, full) {
       o.blocked = []; o.devices = []; o.wallet = { balance: 0, tx: [] }; o.restrict = { msg: 0, attack: 0, create: 0, earn: 0 };
       o.slots = { groups: 2, channels: 2 }; o.notif = {}; o.aiStamps = []; o.earnCap = null; o.devicesSeen = undefined;
     }
-    if (o.id !== me.id) o.aiStamps = [];
+    if (o.id !== me.id) { o.aiStamps = []; delete o.ucData; delete o.folderData; }
     if (o.isAI) { delete o.wallet; o.aiStamps = []; }
     return o;
   });
@@ -519,6 +516,7 @@ async function sync(req) {
   // پیام‌های جدید
   for (const m of (b.newMsgs || [])) {
     m.chatId = map[m.chatId] || m.chatId;
+    if (m.cid) { const dup = db.messages.find(x => x.cid === m.cid && x.senderId === m.senderId); if (dup) { map[m.id] = dup.id; apply.messages.push(dup); continue; } }
     const c = chatByIdS(db, m.chatId);
     if (!c) return reject('گفتگو پیدا نشد');
     if (m.senderId === me && !c.members.includes(me)) return reject('شما عضو این گفتگو نیستید');
@@ -544,6 +542,7 @@ async function sync(req) {
     if (text.length > 4000) return reject('پیام طولانی است');
     if (m.photo && !(String(m.photo).startsWith('data:image') && m.photo.length < 900000)) return reject('عکس بزرگ‌تر از حد مجاز است');
     const real = m.id && /^t/.test(m.id) ? await nextMsgId() : (m.id || await nextMsgId());
+    if (m.id && /^t/.test(m.id)) m.cid = m.id;
     if (real !== m.id) map[m.id] = real;
     m.id = real; m.date = m.date || now(); m.readBy = [m.senderId];
     db.messages.push(m);
@@ -630,8 +629,8 @@ async function sync(req) {
     await saveUser(db, old); apply.users.push(old);
   }
   // پوشه‌ها، uc، گزارش‌ها، تنظیمات سایت
-  if (b.folders) { db.folders[me] = b.folders[me] || []; await bump('folders', me); }
-  if (b.uc) { db.uc[me] = b.uc[me] || {}; await bump('uc', me); }
+  if (b.folders) { db.folders[me] = b.folders[me] || []; await ex('INSERT INTO userdata(uid,uc,folders) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET folders=excluded.folders', [me, j(db.uc[me] || {}), j(db.folders[me])]); await bump('folders', me); }
+  if (b.uc) { db.uc[me] = b.uc[me] || {}; await ex('INSERT INTO userdata(uid,uc,folders) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET uc=excluded.uc', [me, j(db.uc[me]), j(db.folders[me] || [])]); await bump('uc', me); }
   if (b.reports) {
     const known = new Set(db.reports.map(r => r.id));
     for (const r of b.reports) {

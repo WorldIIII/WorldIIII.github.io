@@ -2262,8 +2262,8 @@ function joinByLink(code) {
   toast('به ' + (c.type === 'group' ? 'گروه' : 'کانال') + ' «' + stripMd(chatDisplayTitle(c)) + '» پیوستید ✓');
   nav.reset([{ page: 'chat', id: c.id }]);
 }
-function openLinkJoin() {
-  promptDialog('پیوستن با لینک', 'لینک گروه یا کانال را وارد کنید:', { placeholder: 'https://w.s/xxxxx.xxxxx.xxxxx', okLabel: 'پیوستن' }).then(v => {
+function openLinkJoin(kind) {
+  promptDialog('پیوستن به ' + (kind === 'channel' ? 'کانال' : 'گروه') + ' با لینک', 'لینک ' + (kind === 'channel' ? 'کانال' : 'گروه') + ' را وارد کنید:', { placeholder: 'https://w.s/xxxxx.xxxxx.xxxxx', okLabel: 'پیوستن' }).then(v => {
     if (!v) return;
     const code = parseLinkCode(v);
     if (!code) { toast('لینک معتبر نیست'); return; }
@@ -2480,11 +2480,11 @@ async function runSync() {
       SYNC.version = d.version; markSynced(payload, d.maps || {});
       persistDB(); syncRefresh();
     }
-    SYNC.online = true;
+    SYNC.online = true; if (SYNC.netToast) { SYNC.netToast = false; toast('اتصال برقرار شد ✓'); }
   } catch (e) {
     if (e.status === 403) { toast(e.message || 'اجازهٔ این کار را ندارید'); await reloadAll(); }
     else if (e.status === 401) { forceSyncLogout('نشست شما پایان یافت؛ دوباره وارد شوید'); }
-    else { SYNC.online = false; toast('ارتباط با سرور برقرار نشد؛ دوباره تلاش می‌کنیم'); }
+    else { SYNC.online = false; if (!SYNC.netToast) { SYNC.netToast = true; toast('ارتباط با سرور برقرار نشد؛ پیام‌ها بعد از وصل‌شدن ارسال می‌شوند'); } }
   } finally { SYNC.pumping = false; }
 }
 async function reloadAll() {
@@ -2605,6 +2605,7 @@ function mutate(fn) { const r = mutateImpl(fn); if (SYNC.on && CUR) { if (SYNC.d
 function addMsg(db, chatId, senderId, text, extra = {}) {
   const id = window.JC_SYNC ? 't' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6) : 'm' + (++db.seq);
   const m = Object.assign({ id, chatId, senderId, text, date: now() }, extra);
+  if (window.JC_SYNC && !m.cid) m.cid = id;
   db.messages.push(m);
   return m;
 }
@@ -3860,6 +3861,14 @@ function bindGlobal() {
   const app = $('#app'), auth = $('#auth');
   const handler = async e => {
     if (suppressClick) { suppressClick = false; return; }
+    const bub = !e.target.closest('[data-act], a') ? e.target.closest('.bubble') : null;
+    if (bub) {
+      const row = bub.closest('.msg-row');
+      const m = row && msgById(row.dataset.mid);
+      const cc = row && chatById(m.chatId);
+      if (m && cc && !m.svc) { const r = bub.getBoundingClientRect(); msgMenu(m, cc, e.clientX || r.left + 30, e.clientY || r.bottom + 6); }
+      return;
+    }
     const el = e.target.closest('[data-act]');
     if (!el) return;
     const act = el.dataset.act, id = el.dataset.id;
@@ -3912,7 +3921,7 @@ function bindGlobal() {
       case 'close-drawer': closeDrawer(); return;
       case 'search-open': { const p = $('#list-pane'); p.classList.add('searching'); $('.search-close', p).classList.remove('hidden'); $('#list-search').focus(); renderChatList(); return; }
       case 'search-close': { const p = $('#list-pane'); p.classList.remove('searching'); $('.search-close', p).classList.add('hidden'); $('#list-search').value = ''; renderChatList(); return; }
-      case 'fab': { const b = $('.fab'); const r = b.getBoundingClientRect(); showMenu([{ icon: 'msg', label: 'پیام جدید', onClick: () => nav.push({ page: 'new', type: 'private' }) }, { icon: 'users', label: 'گروه جدید', onClick: () => nav.push({ page: 'new', type: 'group' }) }, { icon: 'mega', label: 'کانال جدید', onClick: () => nav.push({ page: 'new', type: 'channel' }) }], r.left, r.top - 170); return; }
+      case 'fab': { const b = $('.fab'); const r = b.getBoundingClientRect(); showMenu([{ icon: 'msg', label: 'پیام جدید', onClick: () => nav.push({ page: 'new', type: 'private' }) }, { icon: 'users', label: 'گروه جدید', onClick: () => nav.push({ page: 'new', type: 'group' }) }, { icon: 'mega', label: 'کانال جدید', onClick: () => nav.push({ page: 'new', type: 'channel' }) }, '-', { icon: 'link', label: 'پیوستن به گروه با لینک', onClick: () => openLinkJoin('group') }, { icon: 'link', label: 'پیوستن به کانال با لینک', onClick: () => openLinkJoin('channel') }], r.left, r.top - 170); return; }
       case 'open-chat': closeDrawer(); mentionState[id] = 0; nav.reset([{ page: 'chat', id }]); return;
       case 'mention-next': gotoNextMention(); return;
       case 'toggle-notif': toggleNotifType(el.dataset.type); return;
