@@ -1,0 +1,12 @@
+name = "jahan-chaharom"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+account_id = "334b7f7f4e5a91a33c7a781cfd179979"
+[[d1_databases]]
+binding = "DB"
+database_name = "jahan-db"
+database_id = "b1ce080d-10c2-491b-8723-2059b581bfcf"
+[vars]
+ADMIN_PHRASE_HASH = "3c21f8bf6487cc3483f7665ca6f59917f0a2e7c078d31eb8eb33f0b24367f227"
+[triggers]
+crons = ["*/1 * * * *"]
