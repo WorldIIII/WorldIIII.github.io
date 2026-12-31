@@ -4573,7 +4573,7 @@ function openLinkJoin() {
 }
 
 /* ---------- هوش مصنوعی واقعی ---------- */
-function aiPrivateChatId() { return privateWith(aiUser()) ? privateWith(aiUser()).id : null; }
+function aiPrivateChatId() { const c = DB.chats.find(x => x.type === 'private' && x.members.length === 2 && x.members.includes(CUR) && x.members.includes(AI_ID)); return c ? c.id : null; }
 async function aiAsk(text) {
   const chatId = aiPrivateChatId(); if (!chatId) return;
   const tmp = { id: 'tl' + rand(12), chatId, senderId: CUR, text, date: now(), _local: true };
