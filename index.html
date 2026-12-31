@@ -4582,10 +4582,13 @@ async function aiAsk(text) {
   DB.typing[chatId] = { userId: AI_ID, until: now() + 30000 };
   V4.fastUntil = now() + 15000;
   refreshChat(chatId); renderChatList();
+  let d = null;
   try {
-    const d = await api('/api/ai/ask', { text });
+    d = await api('/api/ai/ask', { text });
     DB.messages = DB.messages.filter(m => m.id !== tmp.id); if (SYNC.mirror) delete SYNC.mirror.msgs[tmp.id];
-    (d.messages || []).forEach(m => { if (!msgById(m.id)) DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); knownMsgIds.add(m.id); });
+    // اگر گفتگو با دستیار هنوز روی سرور ساخته نشده بود، شناسهٔ واقعی آن از پاسخ گرفته و جای شناسهٔ موقتی می‌نشیند
+    const realId = adoptServerChat(chatId, d.chat);
+    (d.messages || []).forEach(m => { if (realId !== chatId && m.chatId === chatId) m.chatId = realId; if (!msgById(m.id)) DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); knownMsgIds.add(m.id); });
     if (d.epoch) SYNC.epoch = d.epoch; if (SYNC.on && CUR) setTimeout(pollDelta, 0);
     if (d.ai === false) {
       toast(d.reason || 'دستیار هوشمند فعلاً در دسترس نیست');
@@ -4599,7 +4602,20 @@ async function aiAsk(text) {
     toast(e.message || 'دستیار در دسترس نیست');
     if (e.status === 429 || e.status === 503) { const fb = Object.assign(addMsg(DB, chatId, AI_ID, aiAnswer(text)), { _local: true }); if (SYNC.mirror) SYNC.mirror.msgs[fb.id] = j(fb); }
     else scheduleSync();
-  } finally { delete DB.typing[chatId]; refreshChat(chatId); }
+  } finally { const rid = (d && d.chat && d.chat.id) || chatId; delete DB.typing[rid]; delete DB.typing[chatId]; refreshChat(rid); renderChatList(); }
+}
+function adoptServerChat(tempId, serverChat) {
+  if (!serverChat || !serverChat.id || serverChat.id === tempId) return tempId;
+  const i = DB.chats.findIndex(c => c.id === tempId);
+  if (i >= 0) DB.chats.splice(i, 1);
+  const ex = chatById(serverChat.id);
+  if (ex) Object.assign(ex, serverChat); else DB.chats.push(serverChat);
+  DB.messages.forEach(m => { if (m.chatId === tempId) m.chatId = serverChat.id; });
+  if (DB.uc && DB.uc[tempId]) { DB.uc[serverChat.id] = DB.uc[tempId]; delete DB.uc[tempId]; }
+  if (nav.top() && nav.top().page === 'chat' && nav.top().id === tempId) nav.top().id = serverChat.id;
+  const page = $('.chat-page'); if (page && page.dataset.chat === tempId) page.dataset.chat = serverChat.id;
+  if (SYNC.mirror) { delete SYNC.mirror.chats[tempId]; SYNC.mirror.chats[serverChat.id] = j(chatById(serverChat.id)); }
+  return serverChat.id;
 }
 const __doSend = doSend;
 doSend = function (extra) {
