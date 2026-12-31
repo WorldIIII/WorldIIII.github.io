@@ -446,7 +446,6 @@ html[data-theme="dark"] .status-pill.warn{background:#5a4a1c;color:#ffd97a}
 .pinned-bar .pb-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
 .pinned-bar b{font-size:12.5px;color:var(--accent)}
 .pinned-bar span{font-size:13.5px;color:var(--text2)}
-
 /* ================= نسخهٔ ۲ ================= */
 .avatar.xl{width:132px;height:132px;font-size:54px}
 html[data-palette="violet"]{--accent:#7c4dff;--accent2:#651fff;--accent-soft:#efe7ff;--bubble-out:#efe7ff;--auth-bg1:#7c4dff;--auth-bg2:#e040fb}
@@ -568,7 +567,6 @@ mark{background:rgba(245,200,60,.55);color:inherit;border-radius:2px;padding:0 2
 .rs-sel{padding:6px 10px!important;width:150px}
 .row .ic-wrap .ic.lg{width:26px;height:26px}
 .shame-banner{background:#fde3e3;color:#b71c1c;padding:7px 14px;font-size:13px;border-bottom:1px solid #f5c6c6}
-
 /* ================= نسخهٔ ۳ ================= */
 .id-hint{padding:18px 10px;color:var(--text3);font-size:13px}
 .id-hint .ic{opacity:.6}
@@ -660,10 +658,45 @@ mark{background:rgba(245,200,60,.55);color:inherit;border-radius:2px;padding:0 2
 [data-anim="off"] .g-skel{animation:none}
 .em-hidden .emblem *{animation-play-state:paused!important}
 
+/* ================= نسخهٔ ۴ ================= */
+/* بارگذاری پیام‌های قدیمی‌تر */
+.load-older{display:block;margin:4px auto 6px;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--accent);font-size:12px;font-weight:700;cursor:pointer}
+.load-older:active{transform:scale(.97)}
+/* نشان @ در فهرست گفتگوها و سرِ ریپلای */
+.mention-badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#2d7ff9;color:#fff;font-size:12px;font-weight:800;margin-inline-start:4px}
+.rp-at{display:block;color:#2d7ff9;font-weight:800;font-size:13px;line-height:1.2;margin-bottom:2px}
+/* پیام صوتی */
+.voice{display:flex;align-items:center;gap:8px;min-width:190px;padding:6px 2px}
+.vc-btn{width:38px;height:38px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.vc-btn .ic{width:18px;height:18px}
+.vc-wave{display:flex;align-items:center;gap:2px;height:26px;flex:1}
+.vc-wave i{display:block;width:3px;border-radius:2px;background:currentColor;opacity:.6;height:30%}
+.vc-wave i:nth-child(3n){height:80%}.vc-wave i:nth-child(3n+1){height:55%}.vc-wave i:nth-child(4n){height:95%}
+.voice.playing .vc-wave i{animation:vcBounce .9s ease-in-out infinite alternate}
+.voice.playing .vc-wave i:nth-child(2n){animation-delay:.15s}.voice.playing .vc-wave i:nth-child(3n){animation-delay:.3s}
+@keyframes vcBounce{from{transform:scaleY(.5)}to{transform:scaleY(1.3)}}
+.vc-dur{font-size:12px;color:var(--text2);flex:none}
+.ibtn.rec{color:#e53935;background:rgba(229,57,53,.12);animation:recPulse 1s infinite}
+@keyframes recPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.5)}50%{box-shadow:0 0 0 6px rgba(229,57,53,0)}}
+/* فایل */
+.file-att{display:flex;align-items:center;gap:10px;min-width:200px;padding:6px 2px}
+.file-att .ic{width:28px;height:28px;color:var(--accent)}
+.fa-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.fa-main b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fa-main span{font-size:12px;color:var(--text2)}
+/* 👁 کمی کوچک‌تر */
+.views .ic{width:13px;height:13px}
+/* نشان درجهٔ متحرک */
+.rank-badge{display:inline-flex;animation:rankFloat 2.6s ease-in-out infinite}
+@keyframes rankFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+[data-anim="off"] .rank-badge,[data-anim="off"] .voice.playing .vc-wave i,[data-anim="off"] .ibtn.rec{animation:none}
+/* گالری: خانه‌های خارج از دید رندر نمی‌شوند */
+.gallery .g-item{content-visibility:auto;contain-intrinsic-size:0 110px}
+.gallery img{image-rendering:auto}
 </style>
 </head>
 <body>
-<script>window.JC_SYNC = true; window.JC_SERVER = "https://jahan-chaharom.mohammadmohammadi8784.workers.dev"; window.JC_DEBUG = true;</script>
+<script>window.JC_SYNC = true; window.JC_SERVER = 'https://jahan-server.onrender.com'; window.JC_DEBUG = false;</script>
 <div id="auth" class="auth hidden"></div>
 <div id="app" class="app hidden" data-view="list"></div>
 <script>
@@ -676,6 +709,7 @@ const FA = '۰۱۲۳۴۵۶۷۸۹';
 const j = x => JSON.stringify(x);
 const now = () => Date.now();
 const fa = n => String(n); // همهٔ اعداد برنامه انگلیسی هستند
+const enDigits = s => String(s).replace(/[۰-۹]/g, d => String(FA.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 const pad2 = n => String(n).padStart(2, '0');
 const faToEn = s => String(s).replace(/[۰-۹]/g, d => String(FA.indexOf(d))).replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
 const DAY = 86400000;
@@ -688,10 +722,10 @@ function fmtDay(ts) {
   if (diff === 1) return 'دیروز';
   try {
     const f = d.getFullYear() === now.getFullYear() ? { month: 'long', day: 'numeric' } : { year: 'numeric', month: 'long', day: 'numeric' };
-    return new Intl.DateTimeFormat('fa-IR', f).format(d);
+    return enDigits(new Intl.DateTimeFormat('fa-IR', f).format(d));
   } catch (e) { return d.toLocaleDateString(); }
 }
-function fmtFull(ts) { try { return new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(ts)) + '، ' + fmtTime(ts); } catch (e) { return fmtDay(ts) + ' ' + fmtTime(ts); } }
+function fmtFull(ts) { try { return enDigits(new Intl.DateTimeFormat('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(ts))) + '، ' + fmtTime(ts); } catch (e) { return fmtDay(ts) + ' ' + fmtTime(ts); } }
 function fmtSeen(ts) {
   if (!ts) return 'آخرین بازدید نامشخص';
   const diff = Date.now() - ts;
@@ -838,7 +872,7 @@ function defaultSettings() {
 function getSettings(u) { return Object.assign(defaultSettings(), (u && u.settings) || {}); }
 const isAdminUser = u => !!u && u.id === ADMIN_ID;
 const isOfficial = u => !!u && u.id === OFFICIAL_ID;
-const userById = id => { const u = DB.users.find(x => x.id === id) || null; return u && !u.isAI && !u.privacy ? shapeUser(u) : u; };
+const userById = id => { const u = DB.users.find(x => x.id === id) || null; if (!u || u.isAI || u.privacy) return u; if (typeof V4 !== 'undefined' && V4.online() && u.id !== CUR) return u; return shapeUser(u); };
 const chatById = id => DB.chats.find(c => c.id === id) || null;
 const msgById = id => DB.messages.find(m => m.id === id) || null;
 function chatState(chatId, userId, create) {
@@ -1222,7 +1256,6 @@ function fallbackCopy(t) {
   try { document.execCommand('copy'); toast('کپی شد ✓'); } catch (e) { toast('کپی نشد'); }
   ta.remove();
 }
-
 'use strict';
 /* ================= نسخهٔ 2 — هسته ================= */
 const HOUR = 3600000, MINUTE = 60000;
@@ -1496,35 +1529,55 @@ async function pickFromGallery(maxSize) {
 }
 function galleryPicker(items, pickSize) {
   return new Promise(res => {
-    let done = false, busy = false, closed = false;
+    let done = false, closed = false;
     const finish = v => { if (done) return; done = true; res(v); };
-    const grid = items.map((it, i) => `<div class="g-item${it.native ? '' : ' app-item'}" data-g="${i}"${it.native ? ` data-gid="${it.id}"` : ''}>${it.src ? `<img src="${it.src}" alt="" loading="lazy">` : '<div class="g-skel"></div>'}</div>`).join('');
-    const md = modal({ title: 'گالری', body: `<div class="gallery" id="gal-grid">${items.length ? grid : '<div class="empty" style="padding:20px;white-space:nowrap">' + (onAndroid() ? 'به گالری دسترسی پیدا نشد' : 'هنوز تصویری در گالری برنامه نیست') + '</div>'}</div><div style="margin-top:8px"><button class="btn ${items.length ? 'ghost' : 'primary'} sm block" data-act="gallery-file">📷 انتخاب عکس از دستگاه</button></div>`, buttons: [{ label: 'لغو', onClick: () => finish(null) }], onClose: () => { closed = true; if (!busy) finish(null); } });
+    // رندر تدریجی: فقط 120 خانهٔ نخست ساخته می‌شود و بقیه هنگام اسکرول اضافه می‌شوند (گالری بزرگ هم فوراً باز می‌شود)
+    const PAGE = 120;
+    let rendered = 0;
+    const itemHTML = (it, i) => { const src = it.native ? (galCache.thumb.get(it.id) || null) : it.src; return `<div class="g-item${it.native ? '' : ' app-item'}" data-g="${i}"${it.native ? ` data-gid="${it.id}"` : ''}>${src ? `<img src="${src}" alt="" loading="lazy" decoding="async">` : '<div class="g-skel"></div>'}</div>`; };
+    const md = modal({ title: 'گالری', body: `<div class="gallery" id="gal-grid">${items.length ? '' : '<div class="empty" style="padding:20px;white-space:nowrap">' + (onAndroid() ? 'به گالری دسترسی پیدا نشد' : 'هنوز تصویری در گالری برنامه نیست') + '</div>'}</div><div style="margin-top:8px"><button class="btn ${items.length ? 'ghost' : 'primary'} sm block" data-act="gallery-file">📷 انتخاب عکس از دستگاه</button></div>`, buttons: [{ label: 'لغو', onClick: () => finish(null) }], onClose: () => { closed = true; if (!busy) finish(null); } });
     const wrap = md.wrap, gridEl = $('#gal-grid', wrap);
-    // بندانگشتی‌های گوشی: فقط موارد نمایان درخواست می‌شوند (دسته‌های 60 تایی)
-    const requested = new Set();
-    let chunk = 0;
-    const requestMore = () => {
-      if (closed) return;
-      const ids = items.filter(it => it.native && !it.src && !requested.has(it.id)).slice(chunk * 60, chunk * 60 + 60).map(it => it.id);
-      ids.forEach(id => { requested.add(id); try { JCAndroid.loadThumb(id); } catch (e) { } });
-      chunk++;
+    let busy = false;
+    $('[data-act="gallery-file"]', wrap).onclick = async () => { busy = true; md.close(); const p = await pickImage(pickSize); busy = false; finish(p ? { src: p, native: false } : null); };
+    const renderMore = () => {
+      if (closed || rendered >= items.length) return;
+      const frag = document.createElement('div');
+      frag.innerHTML = items.slice(rendered, rendered + PAGE).map(itemHTML).join('');
+      while (frag.firstChild) gridEl.appendChild(frag.firstChild);
+      rendered = Math.min(items.length, rendered + PAGE);
     };
-    if (onAndroid()) { requestMore(); gridEl.onscroll = () => { if (gridEl.scrollTop + gridEl.clientHeight > gridEl.scrollHeight - 300) requestMore(); }; }
+    renderMore();
+    // بندانگشتی‌های گوشی: فقط موارد نزدیک به نمایان درخواست می‌شوند (دسته‌های 60 تایی)
+    const requested = new Set();
+    const requestVisible = () => {
+      if (closed || !onAndroid()) return;
+      const ids = items.filter(it => it.native && !it.src && !requested.has(it.id)).slice(0, 60).map(it => it.id);
+      ids.forEach(id => { requested.add(id); try { JCAndroid.loadThumb(id); } catch (e) { } });
+    };
+    requestVisible();
+    let rafPending = false;
+    gridEl.onscroll = () => {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        if (closed) return;
+        if (gridEl.scrollTop + gridEl.clientHeight > gridEl.scrollHeight - 600) { renderMore(); requestVisible(); }
+      });
+    };
     // تصاویر داخل برنامه که حجیم‌اند: بندانگشتی کوچک در پس‌زمینه ساخته می‌شود
     const bigs = items.map((it, i) => it.native || !it.src || it.src.length < 40000 ? -1 : i).filter(i => i >= 0);
-    const step = async () => { if (closed) return; const i = bigs.shift(); if (i === undefined) return; const th = await appThumb(items[i].src); if (th && !closed) { const el = $(`[data-g="${i}"]`, wrap); if (el) el.innerHTML = `<img src="${th}" alt="" loading="lazy">`; } if (bigs.length) setTimeout(step, 40); };
+    const step = async () => { if (closed) return; const i = bigs.shift(); if (i === undefined) return; const th = await appThumb(items[i].src); if (th && !closed) { const el = $(`[data-g="${i}"]`, wrap); if (el) el.innerHTML = `<img src="${th}" alt="" loading="lazy" decoding="async">`; } if (bigs.length) setTimeout(step, 80); };
     if (bigs.length) setTimeout(step, 80);
-    $$('[data-g]', wrap).forEach(el => el.onclick = () => {
+    gridEl.onclick = e => {
+      const el = e.target.closest('[data-g]'); if (!el) return;
       const it = items[+el.dataset.g]; let src = it.src;
       if (it.native && !src) src = galCache.thumb.get(it.id) || '';
       if (!src) { toast('عکس هنوز بارگذاری نشده؛ یک لحظه صبر کنید'); return; }
       finish({ id: it.id, src, native: !!it.native }); md.close();
-    });
-    $('[data-act="gallery-file"]', wrap).onclick = async () => { busy = true; md.close(); const p = await pickImage(pickSize); busy = false; finish(p ? { src: p, native: false } : null); };
+    };
   });
 }
-
 'use strict';
 /* ================= نسخهٔ 2 — حمله، سپر، کتبیه ================= */
 const ATTACKS = {
@@ -1688,7 +1741,6 @@ function pageAttackLog(chatId) {
     <div class="card">${list.length ? list.map(a => { const t = ATTACKS[a.type], u = userById(a.by); return `<div class="row" style="align-items:flex-start"><span class="ac-emoji-sm">${t.emoji}</span><div class="r-main"><span class="r-title">${t.name} — ${esc(u ? u.name : 'کاربر')}</span><span class="r-sub">${fmtDay(a.started)} ${fmtTime(a.started)} · ${fa(Math.min(a.words, a.needed))}/${fa(a.needed)} کلمه</span></div><span class="status-pill ${a.status === 'success' ? 'ok' : a.status === 'running' ? 'warn' : 'bad'}">${a.status === 'success' ? 'موفق' : a.status === 'running' ? 'در جریان' : 'شکست'}</span></div>`; }).join('') : '<div class="empty">هنوز حمله‌ای ثبت نشده</div>'}</div>
     <div style="height:20px"></div></div></div>`;
 }
-
 'use strict';
 /* ================= نسخهٔ 2 — دستیار هوشمند ================= */
 function isGhost() { try { return !!sessionStorage.getItem('jc_ghost'); } catch (e) { return false; } }
@@ -1878,7 +1930,6 @@ async function exitGhost() {
   CUR = ADMIN_ID; sessionStorage.setItem(CUR_KEY, ADMIN_ID); localStorage.setItem(LAST_KEY, ADMIN_ID);
   nav.stack = []; startApp();
 }
-
 'use strict';
 /* ================= نسخهٔ 2 — رابط‌های جدید ================= */
 let pendingAdmin = null;
@@ -2040,7 +2091,7 @@ function openComments(postId) {
   const c = chatById(m.chatId);
   const list = chatMsgs(c.id).filter(x => x.commentTo === postId);
   const md = modal({ title: 'نظرات', body: `<div class="pp-quote"><b>${esc(m.senderId === CUR ? 'شما' : senderName(m, c))}</b><span class="ellipsis">${esc(stripMd(m.text))}</span></div><div id="cm-list">${list.length ? list.map(x => { const u = userById(x.senderId); return `<div class="comment"><div class="c-head">${userAvatarVisible(u, CUR, 'xs')}<b>${esc(u ? u.name : '؟')}</b><span class="muted-text">${fmtTime(x.date)}</span></div><div class="c-text">${mdToHtml(x.text)}</div></div>`; }).join('') : '<div class="muted-text" style="padding:10px 0">هنوز نظری داده نشده</div>'}</div><div style="display:flex;gap:6px;margin-top:8px"><input class="input" id="cm-input" placeholder="نظر شما…" maxlength="1000"><button class="btn sm" id="cm-send">ارسال</button></div>`, buttons: [{ label: 'بستن', onClick: () => { } }] });
-  const send = () => { const v = $('#cm-input', md.wrap).value.trim(); if (!v) return; if (!canPost(c, CUR) && c.type === 'channel') { toast('فقط مشترکان می‌توانند نظر بدهند'); return; } if (!c.members.includes(CUR)) { toast('برای نظر دادن باید مشترک شوید'); return; } sendMsg(c.id, CUR, v, { commentTo: postId }); md.close(); refreshChat(c.id); toast('نظر ثبت شد ✓'); };
+  const send = () => { const v = $('#cm-input', md.wrap).value.trim(); if (!v) return; if (c.type === 'channel' && !canPost(c, CUR) && !(c.comments && c.members.includes(CUR))) { toast('برای نظر دادن باید مشترک این کانال باشید'); return; } if (!c.members.includes(CUR)) { toast('برای نظر دادن باید مشترک شوید'); return; } sendMsg(c.id, CUR, v, { commentTo: postId }); md.close(); refreshChat(c.id); toast('نظر ثبت شد ✓'); };
   $('#cm-send', md.wrap).onclick = send;
   $('#cm-input', md.wrap).onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } };
 }
@@ -2061,7 +2112,6 @@ function attackMenu(c, x, y) {
   items.push({ icon: 'book', label: 'کتبیهٔ حمله‌های گروه', onClick: () => nav.push({ page: 'attacklog', id: c.id }) });
   showMenu(items, x, y, `<div style="padding:6px 16px 8px;font-weight:700;font-size:14px">${esc(c.title)}</div>`);
 }
-
 'use strict';
 /* ================= نسخهٔ ۳ — هستهٔ امکانات جدید ================= */
 
@@ -2275,16 +2325,20 @@ function openLinkJoin(kind) {
 /* ---------- نمادها: 30 نماد متحرک (5 رایگان، 25 پولی) ---------- */
 const EMBLEM_PRICE = 8000;
 // [id, نام, گلیف, انیمیشن, رنگ هاله, رایگان]
+// [id, نام, گلیف, انیمیشن، رنگ هاله، رایگان, قیمت (تومان) — قیمت‌ها در سرور هم همان است
 const EMBLEMS = [
   ['star', 'ستاره', '⭐', 'pulse', '#ffd54f', 1], ['fire', 'شعله', '🔥', 'flicker', '#ff7043', 1], ['heart', 'قلب', '❤️', 'beat', '#ef5350', 1], ['bolt', 'آذرخش', '⚡', 'flash', '#ffee58', 1], ['leaf', 'برگ', '🍃', 'swing', '#66bb6a', 1],
-  ['crown', 'تاج', '👑', 'float', '#ffca28', 0], ['diamond', 'الماس', '💎', 'shimmer', '#4dd0e1', 0], ['rocket', 'موشک', '🚀', 'float', '#ab47bc', 0], ['dragon', 'اژدها', '🐉', 'wobble', '#ef5350', 0], ['skull', 'جمجمه', '💀', 'shake', '#b0bec5', 0],
-  ['unicorn', 'تک‌شاخ', '🦄', 'rainbow', '#f48fb1', 0], ['lion', 'شیر', '🦁', 'pulse', '#ffa726', 0], ['wolf', 'گرگ', '🐺', 'swing', '#64b5f6', 0], ['eagle', 'عقاب', '🦅', 'float', '#4fc3f7', 0], ['snake', 'مار', '🐍', 'wobble', '#9ccc65', 0],
-  ['tiger', 'ببر', '🐯', 'beat', '#ff9800', 0], ['shark', 'کوسه', '🦈', 'float', '#29b6f6', 0], ['volcano', 'آتشفشان', '🌋', 'flicker', '#ff5722', 0], ['ice', 'یخ', '🧊', 'shimmer', '#80deea', 0], ['galaxy', 'کهکشان', '🌌', 'spin', '#ce93d8', 0],
-  ['comet', 'دنباله‌دار', '☄️', 'orbit', '#90caf9', 0], ['sun', 'خورشید', '☀️', 'spin', '#ffb300', 0], ['moon', 'ماه', '🌙', 'swing', '#e0e0e0', 0], ['rainbow', 'رنگین‌کمان', '🌈', 'rainbow', '#f06292', 0], ['flower', 'گل', '🌸', 'bounce', '#f8bbd0', 0],
-  ['butterfly', 'پروانه', '🦋', 'flutter', '#ba68c8', 0], ['horse', 'اسب', '🐎', 'gallop', '#a1887f', 0], ['mask', 'نقاب', '🎭', 'flip', '#ffb74d', 0], ['trophy', 'جام', '🏆', 'bounce', '#ffd740', 0], ['ring', 'حلقه', '💍', 'orbit', '#e6ee9c', 0],
+  ['crown', 'تاج', '👑', 'float', '#ffca28', 0, 8000], ['diamond', 'الماس', '💎', 'shimmer', '#4dd0e1', 0, 12000], ['rocket', 'موشک', '🚀', 'float', '#ab47bc', 0, 18000], ['dragon', 'اژدها', '🐉', 'wobble', '#ef5350', 0, 195000], ['skull', 'جمجمه', '💀', 'shake', '#b0bec5', 0, 60000],
+  ['unicorn', 'تک‌شاخ', '🦄', 'rainbow', '#f48fb1', 0, 197000], ['lion', 'شیر', '🦁', 'pulse', '#ffa726', 0, 25000], ['wolf', 'گرگ', '🐺', 'swing', '#64b5f6', 0, 32000], ['eagle', 'عقاب', '🦅', 'float', '#4fc3f7', 0, 40000], ['snake', 'مار', '🐍', 'wobble', '#9ccc65', 0, 70000],
+  ['tiger', 'ببر', '🐯', 'beat', '#ff9800', 0, 50000], ['shark', 'کوسه', '🦈', 'float', '#29b6f6', 0, 80000], ['volcano', 'آتشفشان', '🌋', 'flicker', '#ff5722', 0, 90000], ['ice', 'یخ', '🧊', 'shimmer', '#80deea', 0, 100000], ['galaxy', 'کهکشان', '🌌', 'spin', '#ce93d8', 0, 110000],
+  ['comet', 'دنباله‌دار', '☄️', 'orbit', '#90caf9', 0, 120000], ['sun', 'خورشید', '☀️', 'spin', '#ffb300', 0, 130000], ['moon', 'ماه', '🌙', 'swing', '#e0e0e0', 0, 140000], ['rainbow', 'رنگین‌کمان', '🌈', 'rainbow', '#f06292', 0, 150000], ['flower', 'گل', '🌸', 'bounce', '#f8bbd0', 0, 160000],
+  ['butterfly', 'پروانه', '🦋', 'flutter', '#ba68c8', 0, 170000], ['horse', 'اسب', '🐎', 'gallop', '#a1887f', 0, 180000], ['mask', 'نقاب', '🎭', 'flip', '#ffb74d', 0, 185000], ['trophy', 'جام', '🏆', 'bounce', '#ffd740', 0, 190000], ['ring', 'حلقه', '💍', 'orbit', '#e6ee9c', 0, 200000],
 ];
 const FREE_EMBLEMS = EMBLEMS.filter(e => e[5]).map(e => e[0]);
 function emblemDef(id) { return EMBLEMS.find(e => e[0] === id) || null; }
+function emblemPrice(id) { const d = emblemDef(id); return !d || d[5] ? 0 : (d[6] || 8000); }
+function emblemPrice(id) { const d = emblemDef(id); return !d || d[5] ? 0 : (d[6] || 8000); }
+function emblemPrice(id) { const d = emblemDef(id); return !d || d[5] ? 0 : (d[6] || 8000); }
 function emblemHTML(u, chat, size) {
   let id = null;
   if (chat) id = chat.emblem || null; else if (u) id = u.emblem || null;
@@ -2295,14 +2349,14 @@ function ownsEmblem(u, id) { return !!u && (isAdminUser(u) || (u.emblems || []).
 function pageEmblems() {
   const me = userById(CUR);
   return `<div class="page"><div class="page-header">${backBtn()}<div class="htitle"><h3>نمادها</h3><p>${fa(EMBLEMS.length)} نماد · ${fa((me.emblems || []).length)} در اختیار شما</p></div></div><div class="scroll-page">
-    <div class="card" style="margin-top:4px;padding:12px 16px"><div class="r-main"><span class="r-title">نماد، نشان متحرک کنار نام شماست</span><span class="r-sub">نماد انتخاب‌شده کنار نام شما در همه‌جا نمایش داده می‌شود. 5 نماد رایگان هستند و هر نماد ویژه ${fmtMoney(EMBLEM_PRICE)} تومان است.</span></div></div>
-    <div class="em-grid">${EMBLEMS.map(d => { const owned = ownsEmblem(me, d[0]), on = me.emblem === d[0]; return `<div class="em-card ${on ? 'on' : ''}"><div class="em-preview">${emblemHTML(null, { emblem: d[0] }, 'lg')}</div><div class="em-name">${d[1]}</div>${on ? '<span class="em-state">انتخاب‌شده ✓</span>' : owned ? `<button class="btn sm" data-act="emblem-pick" data-e="${d[0]}">انتخاب</button>` : d[5] ? `<button class="btn sm" data-act="emblem-pick" data-e="${d[0]}">رایگان — انتخاب</button>` : `<button class="btn sm primary" data-act="emblem-buy" data-e="${d[0]}">خرید · ${fmtMoney(EMBLEM_PRICE)} تومان</button>`}</div>`; }).join('')}</div>
+    <div class="card" style="margin-top:4px;padding:12px 16px"><div class="r-main"><span class="r-title">نماد، نشان متحرک کنار نام شماست</span><span class="r-sub">نماد انتخاب‌شده کنار نام شما در همه‌جا نمایش داده می‌شود. 5 نماد رایگان هستند و نمادهای ویژه از 8,000 تا 200,000 تومان هستند.</span></div></div>
+    <div class="em-grid">${EMBLEMS.map(d => { const owned = ownsEmblem(me, d[0]), on = me.emblem === d[0]; return `<div class="em-card ${on ? 'on' : ''}"><div class="em-preview">${emblemHTML(null, { emblem: d[0] }, 'lg')}</div><div class="em-name">${d[1]}</div>${on ? '<span class="em-state">انتخاب‌شده ✓</span>' : owned ? `<button class="btn sm" data-act="emblem-pick" data-e="${d[0]}">انتخاب</button>` : d[5] ? `<button class="btn sm" data-act="emblem-pick" data-e="${d[0]}">رایگان — انتخاب</button>` : `<button class="btn sm primary" data-act="emblem-buy" data-e="${d[0]}">خرید · ${fmtMoney(emblemPrice(d[0]))} تومان</button>`}</div>`; }).join('')}</div>
     <div style="height:30px"></div></div></div>`;
 }
 function buyEmblem(id) {
   if (window.JC_SYNC) {
     const d0 = emblemDef(id); if (!d0) return;
-    confirmDialog('خرید نماد', `نماد «${d0[1]}» با ${fmtMoney(EMBLEM_PRICE)} تومان از کیف پول شما خریداری می‌شود.`, 'خرید', false).then(async ok0 => {
+    confirmDialog('خرید نماد', `نماد «${d0[1]}» با ${fmtMoney(emblemPrice(id))} تومان از کیف پول شما خریداری می‌شود.`, 'خرید', false).then(async ok0 => {
       if (!ok0) return;
       try { await syncTyped('/api/buy', { kind: 'emblem', target: id }); nav.render(); renderDrawer(); toast('نماد «' + d0[1] + '» خریداری شد ✨'); } catch (e) { toast(e.message); }
     });
@@ -2310,10 +2364,10 @@ function buyEmblem(id) {
   }
   const d = emblemDef(id); const me = userById(CUR); if (!d) return;
   if (ownsEmblem(me, id)) { pickEmblem(id); return; }
-  if ((me.wallet.balance || 0) < EMBLEM_PRICE) { toast('موجودی کافی نیست؛ موجودی: ' + fmtMoney(me.wallet.balance) + ' تومان'); nav.push({ page: 'wallet' }); return; }
-  confirmDialog('خرید نماد', `نماد «${d[1]}» با ${fmtMoney(EMBLEM_PRICE)} تومان از کیف پول شما خریداری می‌شود و برای همیشه در اختیار شما خواهد بود.`, 'خرید', false).then(ok => {
+  if ((me.wallet.balance || 0) < emblemPrice(id)) { toast('موجودی کافی نیست؛ موجودی: ' + fmtMoney(me.wallet.balance) + ' تومان'); nav.push({ page: 'wallet' }); return; }
+  confirmDialog('خرید نماد', `نماد «${d[1]}» با ${fmtMoney(emblemPrice(id))} تومان از کیف پول شما خریداری می‌شود و برای همیشه در اختیار شما خواهد بود.`, 'خرید', false).then(ok => {
     if (!ok) return;
-    const r = mutate(db => { const u = db.users.find(x => x.id === CUR); if (ownsEmblem(u, id)) return false; if (!debit(db, CUR, EMBLEM_PRICE, 'emblem', 'خرید نماد ' + d[1])) return false; u.emblems = u.emblems || []; u.emblems.push(id); u.emblem = id; notifyUser(db, CUR, 'wallet', `💠 **نماد «${d[1]}»** خریداری شد و کنار نام شما نمایش داده می‌شود.\n− ${fmtMoney(EMBLEM_PRICE)} تومان`); });
+    const r = mutate(db => { const u = db.users.find(x => x.id === CUR); if (ownsEmblem(u, id)) return false; if (!debit(db, CUR, emblemPrice(id), 'emblem', 'خرید نماد ' + d[1])) return false; u.emblems = u.emblems || []; u.emblems.push(id); u.emblem = id; notifyUser(db, CUR, 'wallet', `💠 **نماد «${d[1]}»** خریداری شد و کنار نام شما نمایش داده می‌شود.\n− ${fmtMoney(emblemPrice(id))} تومان`); });
     if (r === false) { toast('موجودی کافی نیست'); return; }
     nav.render(); renderDrawer(); toast('نماد «' + d[1] + '» خریداری شد ✨');
   });
@@ -2352,7 +2406,6 @@ function observeEmblems(root) {
   (root || document).querySelectorAll('.emblem:not([data-obs])').forEach(el => { el.dataset.obs = '1'; emblemObserver.observe(el); });
 }
 document.addEventListener('visibilitychange', () => document.documentElement.classList.toggle('em-hidden', document.hidden));
-
 'use strict';
 /* ================= نسخهٔ آنلاین — لایهٔ همگام‌سازی با سرور ================= */
 /* وقتی window.JC_SYNC فعال باشد، همهٔ داده‌ها با سرور همگام می‌شوند؛ منطق برنامه بدون تغییر کار می‌کند. */
@@ -2630,7 +2683,6 @@ async function syncBoot() {
   renderAuth();
   return true;
 }
-
 'use strict';
 /* ================= ناوبری ================= */
 const state = { folder: null };
@@ -2870,9 +2922,10 @@ function chatListFor(userId) {
 }
 function previewOf(m, c) {
   if (!m) return c.type === 'private' ? '' : (c.about || '');
-  if (m.svc) return m.text;
+  const plain = t => stripMd(String(t || ''));
+  if (m.svc) return plain(m.text);
   const me = m.senderId === CUR;
-  const t = m.fwd ? '↪ ' + m.text : m.text;
+  const t = (m.fwd ? '↪ ' : '') + plain(m.text);
   if (c.type === 'private') return (me ? 'شما: ' : '') + t;
   return (me ? 'شما' : senderName(m, c)) + ': ' + t;
 }
@@ -2898,12 +2951,13 @@ function renderChatList(filter) {
     return `<div class="chat-item ${active ? 'active' : ''}" data-act="open-chat" data-id="${it.c.id}">
       ${chatAvatar(it.c)}
       <div class="ci-main"><div class="ci-top"><span class="ci-name ellipsis">${esc(chatDisplayTitle(it.c))}${it.c.type !== 'private' ? (emblemHTML(null, it.c) || (it.c.sign ? ` <span class="sign">${it.c.sign}</span>` : '')) : (emblemHTML(userById(it.c.members.find(m => m !== CUR)), null))}${it.c.attacked && it.c.attacked.type === 'full' ? ' <span class="conq">🏆 فتح‌شده</span>' : it.c.attacked ? ' <span class="conq">' + ATTACKS[it.c.attacked.type].emoji + '</span>' : ''}</span><span class="ci-time">${time}</span></div>
-      <div class="ci-bottom"><span class="ci-preview ellipsis ${it.last && it.last.svc ? 'muted-text' : ''}">${esc(previewOf(it.last, it.c))}</span>${it.st.pinnedAt ? icon('pin', 'pin-ic') : ''}${muted ? icon('mute', 'pin-ic') : ''}${it.unread ? `<span class="badge ${muted ? 'muted' : ''}">${fa(it.unread)}</span>` : ''}</div></div>
+      <div class="ci-bottom"><span class="ci-preview ellipsis ${it.last && it.last.svc ? 'muted-text' : ''}">${esc(previewOf(it.last, it.c))}</span>${it.st.pinnedAt ? icon('pin', 'pin-ic') : ''}${muted ? icon('mute', 'pin-ic') : ''}${mentionUnreadOf(it.c) ? '<span class="mention-badge" title="ریپلای یا منشن">@</span>' : ''}${it.unread ? `<span class="badge ${muted ? 'muted' : ''}">${fa(it.unread)}</span>` : ''}</div></div>
     </div>`;
   }).join('') : `<div class="empty">${icon(q ? 'search' : 'msg')}<div>${q ? 'نتیجه‌ای پیدا نشد' : 'هنوز گفتگویی نیست؛ از دکمهٔ + شروع کنید'}</div></div>`;
   observeEmblems(list);
 }
 
+function mentionUnreadOf(c) { try { return !!c && c.type !== 'private' && uc(c.id, CUR) && mentionTargets(c).some(m => m.date > (uc(c.id, CUR).readAt || 0)); } catch (e) { return false; } }
 function chatItemMenu(c, x, y) {
   const me = userById(CUR), st = uc(c.id, CUR);
   const items = [{ icon: st.pinnedAt ? 'pin' : 'pin', label: st.pinnedAt ? 'حذف پین' : 'پین کردن', onClick: () => togglePin(c.id) }];
@@ -3040,7 +3094,7 @@ function pageChat(chatId) {
     const aiChat = c.type === 'private' && c.members.includes(AI_ID);
     const limit = aiChat ? aiLimit(me) : '';
     composer = `<div class="reply-preview hidden" id="reply-preview"></div><div class="md-toolbar hidden" id="md-toolbar">${MD_TOOLS.map(([l, b, a, t]) => `<button type="button" class="md-tool" data-md="${b}" data-md-end="${a}" title="${t}">${l}</button>`).join('')}</div>
-      <div class="composer"><button class="ibtn" data-act="md-toggle" title="قالب‌بندی (مارک‌داون)">${icon('spark', 'sm')}</button><textarea id="composer-input" rows="1" placeholder="${c.type === 'channel' ? 'پست جدید...' : 'پیام'}" maxlength="4000"></textarea><button class="ibtn" data-act="send-photo" title="ارسال عکس">${icon('image', 'sm')}</button><button class="ibtn" data-act="send-poll" title="نظرسنجی">${icon('poll', 'sm')}</button><button class="send" id="send-btn" data-act="send" disabled aria-label="ارسال">${icon('send', 'flip')}</button></div>${limit ? `<div class="composer-notice" id="ai-limit">${limit}</div>` : ''}`;
+      <div class="composer"><button class="ibtn" data-act="md-toggle" title="قالب‌بندی (مارک‌داون)">${icon('spark', 'sm')}</button><textarea id="composer-input" rows="1" placeholder="${c.type === 'channel' ? 'پست جدید...' : 'پیام'}" maxlength="4000"></textarea><button class="ibtn" data-act="send-photo" title="ارسال عکس">${icon('image', 'sm')}</button><button class="ibtn" data-act="send-voice" title="پیام صوتی">${icon('vol', 'sm')}</button><button class="ibtn" data-act="send-file" title="ارسال فایل">${icon('file', 'sm')}</button><button class="ibtn" data-act="send-poll" title="نظرسنجی">${icon('poll', 'sm')}</button><button class="send" id="send-btn" data-act="send" disabled aria-label="ارسال">${icon('send', 'flip')}</button></div>${limit ? `<div class="composer-notice" id="ai-limit">${limit}</div>` : ''}`;
   }
   return `<div class="page chat-page" data-chat="${c.id}" data-q="">
     <div class="page-header">${backBtn(rootCls)}
@@ -3094,17 +3148,20 @@ function msgsHTML(c, q, commentsOf) {
     let body;
     if (m.poll) body = pollHTML(m);
     else if (m.photo) body = `<img class="msg-photo" src="${m.photo}" data-act="view-photo" alt="عکس">` + (m.text ? `<span class="text">${mdToHtml(m.text)}</span>` : '');
+    else if (m.voice) body = (typeof renderVoice === 'function' ? renderVoice(m) : '🎙️ پیام صوتی') + (m.text ? `<span class="text">${mdToHtml(m.text)}</span>` : '');
+    else if (m.file) body = (typeof renderFile === 'function' ? renderFile(m) : '📎 فایل') + (m.text ? `<span class="text">${mdToHtml(m.text)}</span>` : '');
     else if (q) { let t = linkify(m.text); t = t.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<span class="hl">$1</span>'); body = `<span class="text">${t}</span>`; }
     else body = `<span class="text">${mdToHtml(m.text)}</span>`;
     let reply = '';
     if (m.replyTo) {
       const o = msgById(m.replyTo);
-      reply = `<div class="reply" data-act="jump-msg" data-id="${m.replyTo}"><b>${esc(o && o.senderId !== 'system' ? (o.senderId === CUR ? 'شما' : senderName(o, c)) : 'پیام')}</b><span>${esc(o ? stripMd(o.text) : 'پیام اصلی حذف شده است')}</span></div>`;
+      const atName = o && o.senderId === CUR && userById(CUR) ? stripMd(userById(CUR).name) : '';
+      reply = `<div class="reply" data-act="jump-msg" data-id="${m.replyTo}">${atName ? `<span class="rp-at">@${esc(atName)}</span>` : `<b>${esc(o && o.senderId !== 'system' ? (o.senderId === CUR ? 'شما' : senderName(o, c)) : 'پیام')}</b>`}<span>${esc(o ? stripMd(o.photo && !o.text ? 'عکس' : o.voice && !o.text ? 'پیام صوتی' : o.file && !o.text ? 'فایل' : o.text) : 'پیام اصلی حذف شده است')}</span></div>`;
     }
     const commentsOn = c.type === 'channel' && c.comments && !commentsOf;
-    const nComments = commentsOn ? chatMsgs(c.id).filter(x => x.commentTo === m.id).length : 0;
+    const nComments = commentsOn ? (m.cc != null ? m.cc : chatMsgs(c.id).filter(x => x.commentTo === m.id).length) : 0;
     const comments = commentsOn ? `<button class="comments-btn" data-act="open-comments" data-id="${m.id}">${icon('msg', 'sm')} ${nComments ? fa(nComments) + ' نظر' : 'نظر بدهید'}</button>` : '';
-    const meta = `<span class="meta">${c.type === 'channel' ? `<span class="views">${icon('eye')}${fa((m.views || []).length)}</span>` : statusHTML(m, c)}${m.editDate ? '<span class="edited">ویرایش‌شده</span>' : ''}<span>${fmtTime(m.date)}</span></span>`;
+    const meta = `<span class="meta">${c.type === 'channel' ? `<span class="views">${icon('eye')}${fa(m.viewCount != null ? m.viewCount : (m.views || []).length)}</span>` : statusHTML(m, c)}${m.editDate ? '<span class="edited">ویرایش‌شده</span>' : ''}<span>${fmtTime(m.date)}</span></span>`;
     const title = chatTitle(c, m.senderId);
     const sender = c.type === 'group' && !mine && senderU ? `<span class="sender" data-act="open-user" data-id="${m.senderId}" style="color:${title ? title.color : AV_COLORS[Array.from(senderName(m, c)).reduce((a, ch) => a + ch.charCodeAt(0), 0) % AV_COLORS.length]}">${esc(senderU.name)}${emblemHTML(senderU, null)}${title ? ` <span class="utitle">«${esc(title.text)}»</span>` : ''}${rankBadgeHTML(senderU)}${shameBadgeHTML(senderU)}</span>` : '';
     const fwd = m.fwd ? `<span class="fwd">↪ ارسال‌شده از ${esc(m.fwd)}</span>` : '';
@@ -3304,7 +3361,7 @@ function doSend(extra) {
   if (window.JC_DEBUG) console.log('DOSEND', 'val=', ($('#composer-input') || {}).value, 'chat=', ($('.chat-page') || {}).dataset ? $('.chat-page').dataset.chat : null, 'CUR=', CUR);
   const inp = $('#composer-input');
   const text = inp ? inp.value.trim() : '';
-  if (!text && !(extra && (extra.photo || extra.poll))) return;
+  if (!text && !(extra && (extra.photo || extra.poll || extra.voice || extra.file))) return;
   const chatId = $('.chat-page').dataset.chat;
   const c = chatById(chatId);
   if (!canPost(c, CUR)) { toast('ارسال پیام در این گفتگو ممکن نیست'); return; }
@@ -3357,7 +3414,7 @@ function pageInfo(chatId) {
       <div class="info-stats"><div><b>${fa(msgs.length)}</b>پیام</div><div><b>${fmtDay(c.created || Date.now())}</b>شروع گفتگو</div></div>
       <div class="section card">
         <div class="row"><span class="ic-wrap">${icon(st.muted ? 'belloff' : 'bell')}</span><div class="r-main"><span class="r-title">اعلان‌ها</span></div><label class="switch"><input type="checkbox" data-set="mute" ${st.muted ? '' : 'checked'}><span class="track"></span><span class="thumb"></span></label></div>
-        ${isOfficial(o) ? `<div class="row" data-act="help-official"><span class="ic-wrap">${icon('spark')}</span><div class="r-main"><span class="r-title">راهنمای جهان چهارم</span><span class="r-sub">سؤالت را همین‌جا بپرس</span></div>${icon('chev', 'sm chev')}</div>` : ''}
+        ${isOfficial(o) ? `<div class="row" data-act="help-official"><span class="ic-wrap">${icon('spark')}</span><div class="r-main"><span class="r-title">راهنمای جهان چهارم</span><span class="r-sub">سؤالت را از دستیار هوشمند بپرس</span></div>${icon('chev', 'sm chev')}</div>` : ''}
         ${o.isAI ? `<div class="row" data-act="help-official"><span class="ic-wrap">${icon('book')}</span><div class="r-main"><span class="r-title">دربارهٔ دستیار</span><span class="r-sub">سقف پیام: ${fa(DB.site.aiPerMin)} در دقیقه، ${fa(DB.site.aiPerDay)} در روز${isAdminUser(me) ? ' (برای شما نامحدود)' : ''}</span></div></div>` : ''}
         ${isAdminUser(me) && !o.isAI && !isOfficial(o) ? `<div class="row" data-act="ghost-user" data-id="${o.id}"><span class="ic-wrap">${icon('ghost')}</span><div class="r-main"><span class="r-title">ورود روح به این حساب</span><span class="r-sub">فقط مدیر سایت</span></div></div>` : ''}
       </div>
@@ -3374,8 +3431,8 @@ function pageInfo(chatId) {
   return `<div class="page"><div class="page-header">${backBtn()}</div><div class="scroll-page">
     <div class="info-hero">${chatAvatar(c, 'xl')}${canEdit ? `<button class="ibtn hero-cam" data-act="edit-photo" data-id="${c.id}" title="تغییر عکس">${icon('camera', 'sm')}</button>` : ''}<h2>${esc(c.title)}${emblemHTML(null, c) || (c.sign ? ` <span class="sign">${esc(c.sign)}</span>` : '')}${isSystemChat(c) ? ' <span class="badge-inline">رسمی</span>' : ''}</h2><p>${esc(c.about || '')}</p>
       <div style="margin-top:8px">${attackLabelHTML(c)}${(c.shieldUntil || 0) > Date.now() ? '<div class="shield-label">🛡️ سپر فعال تا ' + fmtTime(c.shieldUntil) + '</div>' : ''}</div>
-      ${member ? `<button class="id-chip ltr" data-act="copy-link" data-id="${c.id}" style="margin-top:8px">${icon('link', 'sm')} ${esc(c.link)} ${icon('copy', 'sm')}</button>` : ''}</div>
-    <div class="info-stats"><div><b>${fa(members.length)}</b>${c.type === 'channel' ? 'مشترک' : 'عضو'}</div><div><b>${fa(online)}</b>آنلاین</div><div><b>${fa(msgs.length)}</b>${c.type === 'channel' ? 'پست' : 'پیام'}</div></div>
+      ${member ? `<button class="id-chip ltr" data-act="copy-link" data-id="${c.id}" style="margin-top:8px">${icon('link', 'sm')} <span class="ltr">${esc(linkURL(c.link))}</span> ${icon('copy', 'sm')}</button>` : ''}</div>
+    <div class="info-stats"><div><b>${fa(memberCountOf(c))}</b>${c.type === 'channel' ? 'مشترک' : 'عضو'}</div><div><b>${fa(c.onlineCount != null ? c.onlineCount : online)}</b>آنلاین</div<div><b>${fa(msgs.length)}</b>${c.type === 'channel' ? 'پست' : 'پیام'}</div></div>
     ${c.id === UN_CHANNEL && !isMember(chatById(UN_GROUP), CUR) ? `<div class="card" style="margin-top:10px"><button class="row" data-act="join-un-group">${icon('users')}<div class="r-main"><span class="r-title">پیوستن به گروه سازمان ملل</span><span class="r-sub">گفت‌وگوی آزاد اعضای جهان چهارم</span></div>${icon('chev', 'sm chev')}</button></div>` : ''}
     <div class="section card" style="margin-top:10px">
       ${member ? `<div class="row"><span class="ic-wrap">${icon(st.muted ? 'belloff' : 'bell')}</span><div class="r-main"><span class="r-title">اعلان‌ها</span></div><label class="switch"><input type="checkbox" data-set="mute" ${st.muted ? '' : 'checked'}><span class="track"></span><span class="thumb"></span></label></div>` : ''}
@@ -3387,7 +3444,7 @@ function pageInfo(chatId) {
       ${c.type === 'group' ? `<button class="row" data-act="attack-log" data-id="${c.id}">${icon('book')}<div class="r-main"><span class="r-title">کتبیهٔ حمله‌های گروه</span></div>${icon('chev', 'sm chev')}</button>` : ''}
     </div>
     <div class="section">
-      <div class="section-title">${label} (${fa(members.length)})</div>
+      <div class="section-title">${label} (${fa(memberCountOf(c))})</div>
       ${!showMembers ? `<div class="card"><div class="row"><span class="ic-wrap">${icon('eyeoff')}</span><div class="r-main"><span class="r-title">${c.type === 'channel' ? 'فهرست مشترکان فقط برای مالک و مدیران قابل مشاهده است' : 'اعضای این گروه توسط مالک مخفی شده‌اند'}</span></div></div></div>` : `
       ${hasPerm(c, CUR, 'addMembers') && member ? `<div class="card" style="margin-bottom:6px"><button class="row" data-act="add-members" data-id="${c.id}">${icon('userplus')}<div class="r-main"><span class="r-title">افزودن ${c.type === 'channel' ? 'مشترک' : 'عضو'}</span></div></button></div>` : ''}
       <div class="card">${members.map(u => `<div class="member-row" data-act="member" data-id="${u.id}" data-chat="${c.id}">${userAvatarVisible(u, CUR, '', `style="${shameGlow(u)}"`)}<div class="m-main"><b>${nameHTML(u, c)}${isOfficial(u) ? ' <span class="badge-inline">رسمی</span>' : ''}${u.isAI ? ' <span class="badge-inline">دستیار</span>' : ''}</b><span>${isOnline(u) ? 'آنلاین' : (c.owner === u.id ? 'مالک' : c.admins.includes(u.id) ? 'مدیر' : '')}</span></div>${c.owner === u.id ? `<span class="role-badge owner">${icon('crown', 'sm')} مالک</span>` : c.admins.includes(u.id) ? '<span class="role-badge">مدیر</span>' : ''}</div>`).join('')}</div>`}
@@ -3643,8 +3700,10 @@ function setSetting(key, val) {
 let adminTab = 'overview', adminQ = '';
 function isBanned(u) { return !!(u && u.banned && (!u.bannedUntil || u.bannedUntil >= FOREVER || u.bannedUntil > Date.now())); }
 function openReportsCount() { return DB.reports.filter(r => r.status === 'open'); }
+let adminQTab = '';
 function pageAdmin(tab) {
   const t = tab || adminTab || 'overview';
+  if (adminQTab !== t) { adminQ = ''; adminQTab = t; } // جست‌وجو مخصوص همان زبانه است
   const tabs = [['overview', 'dash', 'نمای کلی'], ['users', 'user', 'کاربران'], ['chats', 'msg', 'گفتگوها'], ['reports', 'flag', 'گزارش‌ها'], ['broadcast', 'mega', 'پیام گروهی'], ['finance', 'wallet', 'مالی'], ['attacks', 'swords', 'حمله‌ها'], ['ai', 'spark', 'دستیار'], ['site', 'settings', 'سایت']];
   return `<div class="page admin"><div class="page-header">${backBtn('root')}<div class="htitle"><h3>پنل مدیریت</h3><p>${esc(userById(CUR).name)}</p></div><button class="ibtn" data-act="admin-bell" title="اعلان‌های رسمی">${icon('bell')}</button></div>
     <div class="admin-body"><nav class="admin-nav">${tabs.map(([k, ic, l]) => `<button class="${t === k ? 'on' : ''}" data-act="admin-tab" data-tab="${k}">${icon(ic, 'sm')}${l}${k === 'reports' && openReportsCount().length ? `<span class="nav-badge">${fa(openReportsCount().length)}</span>` : ''}${k === 'ai' && DB.attacks.some(a => a.status === 'running') ? '' : ''}</button>`).join('')}</nav>
@@ -3686,8 +3745,8 @@ function adminContent(t) {
     const flags = c => `${c.locked ? '<span class="status-pill warn">قفل ارسال</span> ' : ''}${c.noAttack ? '<span class="status-pill warn">بدون حمله</span> ' : ''}${c.attacked && c.attacked.type === 'full' ? '<span class="status-pill ok">فتح‌شده</span> ' : ''}`;
     return `<h2 class="admin-h1">گفتگوها <small>گروه‌ها و کانال‌ها</small></h2>
       <div class="admin-toolbar"><div class="search-wrap">${icon('search', 'sm')}<input id="admin-search" placeholder="جست‌وجو با نام گفتگو" value="${esc(adminQ)}"></div></div>
-      <div class="tbl-wrap hide-sm"><table class="tbl"><thead><tr><th>گفتگو</th><th>نوع</th><th>مالک</th><th>اعضا</th><th>پیام</th><th></th></tr></thead><tbody>${chats.map(c => `<tr><td><div class="cell-user">${chatAvatar(c)}<div><b>${esc(c.title)}</b><span>${isSystemChat(c) ? 'رسمی' : fmtDay(c.created)} ${flags(c)}</span></div></div></td><td>${c.type === 'group' ? 'گروه' : 'کانال'}</td><td>${esc(userById(c.owner) ? userById(c.owner).name : '—')}</td><td>${fa(c.members.length)}</td><td>${fa(chatMsgs(c.id).length)}</td><td><div class="actions"><button class="ibtn" data-act="admin-view-chat" data-id="${c.id}" title="مشاهده">${icon('eye')}</button>${c.type === 'group' ? `<button class="ibtn" data-act="admin-lock" data-id="${c.id}" title="${c.locked ? 'باز کردن ارسال' : 'قفل ارسال'}">${icon(c.locked ? 'lock' : 'eyeoff')}</button><button class="ibtn" data-act="admin-noattack" data-id="${c.id}" title="ممنوعیت حمله">${icon('swords')}</button>` : ''}${!isSystemChat(c) ? `<button class="ibtn danger" data-act="admin-del-chat" data-id="${c.id}" title="حذف">${icon('trash')}</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>
-      <div class="show-sm">${chats.map(c => `<div class="m-card"><div class="top">${chatAvatar(c)}<div style="flex:1;min-width:0"><b>${esc(c.title)}</b><div class="muted-text" style="font-size:12.5px">${c.type === 'group' ? 'گروه' : 'کانال'} · مالک: ${esc(userById(c.owner) ? userById(c.owner).name : '—')}${isSystemChat(c) ? ' · رسمی' : ''}</div></div></div><div class="meta"><span>${fa(c.members.length)} عضو</span><span>${fa(chatMsgs(c.id).length)} پیام</span><span>${flags(c)}</span></div><div class="acts"><button class="btn ghost sm" data-act="admin-view-chat" data-id="${c.id}">${icon('eye', 'sm')} مشاهده</button>${c.type === 'group' ? `<button class="btn ghost sm" data-act="admin-lock" data-id="${c.id}">${c.locked ? 'باز کردن ارسال' : 'قفل ارسال'}</button><button class="btn ghost sm" data-act="admin-noattack" data-id="${c.id}">${c.noAttack ? 'اجازهٔ حمله' : 'ممنوعیت حمله'}</button>` : ''}${!isSystemChat(c) ? `<button class="btn danger sm" data-act="admin-del-chat" data-id="${c.id}">حذف</button>` : ''}</div></div>`).join('') || '<div class="empty">گفتگویی پیدا نشد</div>'}</div>`;
+      <div class="tbl-wrap hide-sm"><table class="tbl"><thead><tr><th>گفتگو</th><th>نوع</th><th>مالک</th><th>اعضا</th><th>پیام</th><th></th></tr></thead><tbody>${chats.map(c => `<tr><td><div class="cell-user">${chatAvatar(c)}<div><b>${esc(c.title)}</b><span>${isSystemChat(c) ? 'رسمی' : fmtDay(c.created)} ${flags(c)}</span></div></div></td><td>${c.type === 'group' ? 'گروه' : 'کانال'}</td><td>${esc(userById(c.owner) ? userById(c.owner).name : '—')}</td><td>${fa(c.members.length)}</td><td>${fa(chatMsgs(c.id).length)}</td><td><div class="actions"><button class="ibtn" data-act="admin-view-chat" data-id="${c.id}" title="مشاهده">${icon('eye')}</button>${c.type !== 'private' ? `<button class="ibtn" data-act="admin-lock" data-id="${c.id}" title="${c.locked ? 'باز کردن ارسال' : 'قفل ارسال'}">${icon(c.locked ? 'lock' : 'eyeoff')}</button><button class="ibtn" data-act="admin-noattack" data-id="${c.id}" title="ممنوعیت حمله">${icon('swords')}</button>` : ''}${!isSystemChat(c) ? `<button class="ibtn danger" data-act="admin-del-chat" data-id="${c.id}" title="حذف">${icon('trash')}</button>` : ''}</div></td></tr>`).join('')}</tbody></table></div>
+      <div class="show-sm">${chats.map(c => `<div class="m-card"><div class="top">${chatAvatar(c)}<div style="flex:1;min-width:0"><b>${esc(c.title)}</b><div class="muted-text" style="font-size:12.5px">${c.type === 'group' ? 'گروه' : 'کانال'} · مالک: ${esc(userById(c.owner) ? userById(c.owner).name : '—')}${isSystemChat(c) ? ' · رسمی' : ''}</div></div></div><div class="meta"><span>${fa(c.members.length)} عضو</span><span>${fa(chatMsgs(c.id).length)} پیام</span><span>${flags(c)}</span></div><div class="acts"><button class="btn ghost sm" data-act="admin-view-chat" data-id="${c.id}">${icon('eye', 'sm')} مشاهده</button>${c.type !== 'private' ? `<button class="btn ghost sm" data-act="admin-lock" data-id="${c.id}">${c.locked ? 'باز کردن ارسال' : 'قفل ارسال'}</button><button class="btn ghost sm" data-act="admin-noattack" data-id="${c.id}">${c.noAttack ? 'اجازهٔ حمله' : 'ممنوعیت حمله'}</button>` : ''}${!isSystemChat(c) ? `<button class="btn danger sm" data-act="admin-del-chat" data-id="${c.id}">حذف</button>` : ''}</div></div>`).join('') || '<div class="empty">گفتگویی پیدا نشد</div>'}</div>`;
   }
   if (t === 'reports') {
     const q = adminQ.toLowerCase();
@@ -3733,7 +3792,7 @@ function adminContent(t) {
     return `<h2 class="admin-h1">دستیار هوشمند <small>مدیریت حساب دستیار و سقف پیام‌ها</small></h2>
       <div class="panel-card"><div style="display:flex;align-items:center;gap:12px">${userAvatar(userById(AI_ID), 'lg')}<div><b style="font-size:16px">دستیار هوشمند</b><div class="muted-text" style="font-size:13px">حساب رسمی بدون شناسه؛ در گروه‌ها مدیر خودکار و مجری دستورات</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" data-act="admin-ghost" data-id="ai">${icon('ghost', 'sm')} ورود روح به حساب دستیار</button><button class="btn ghost" data-act="open-ai">${icon('msg', 'sm')} گفتگو با دستیار</button></div></div>
       <div class="panel-card"><h4>سقف پیام برای کاربران عادی</h4><p class="muted-text">مدیر سایت نامحدود است.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="input ltr" id="ai-permin" type="number" min="1" value="${DB.site.aiPerMin}" style="width:130px" title="پیام در دقیقه"><span style="align-self:center">پیام در دقیقه</span><input class="input ltr" id="ai-perday" type="number" min="1" value="${DB.site.aiPerDay}" style="width:130px"><span style="align-self:center">پیام در روز</span><button class="btn sm" data-act="ai-limits-save">ذخیره</button></div></div>
-      <div class="panel-card"><h4>مغز دستیار</h4><p class="muted-text" style="margin:0">فعلاً از پایگاه دانش داخلی برنامه پاسخ می‌دهد. برای اتصال به مدل زبانی، کلیدها باید روی سرور نگهداری شوند و هرگز داخل فایل برنامه قرار نمی‌گیرند.</p></div>`;
+      <div class="panel-card"><h4>مغز دستیار</h4><p class="muted-text" style="margin:0">دستیار با مدل زبانی متصل به سرور پاسخ می‌دهد ${DB.site.aiOnline === false ? '<b class="status-pill warn">(الان غیرفعال: کلید روی سرور تنظیم نشده)</b>' : '<span class="status-pill ok">فعال</span>'}؛ کلیدها فقط در تنظیمات محرمانهٔ سرور هستند و هرگز داخل کد برنامه قرار نمی‌گیرند.</p></div>`;
   }
   return `<h2 class="admin-h1">تنظیمات سایت <small>تنظیمات کلی جهان چهارم</small></h2>
     <div class="panel-card"><h4>امنیت ورود مدیر</h4><p class="muted-text">جملهٔ امنیتی که پس از رمز عبور از شما پرسیده می‌شود.</p><div class="input" style="display:flex;align-items:center;gap:8px;color:var(--text2)"><span style="flex:1" class="muted-text">•••••••••••• (برای امنیت نمایش داده نمی‌شود)</span><button class="btn ghost sm" data-act="admin-phrase">تغییر</button></div></div>
@@ -3847,7 +3906,7 @@ function afterRender(top) {
   }
   if (top.page === 'admin') {
     const s = $('#admin-search');
-    if (s) s.oninput = e => { adminQ = e.target.value.trim(); $('#admin-content').innerHTML = adminContent(top.tab || adminTab); afterRender(top); const s2 = $('#admin-search'); if (s2) { s2.focus(); try { s2.setSelectionRange(s2.value.length, s2.value.length); } catch (x) { } } };
+    if (s) s.oninput = e => { adminQ = e.target.value.trim(); adminQTab = top.tab || adminTab; $('#admin-content').innerHTML = adminContent(top.tab || adminTab); afterRender(top); const s2 = $('#admin-search'); if (s2) { s2.focus(); try { s2.setSelectionRange(s2.value.length, s2.value.length); } catch (x) { } } };
     const bc = $('#bc-history'); if (bc) bc.innerHTML = DB.messages.filter(m => m.senderId === OFFICIAL_ID && m.broadcast && m.chatId !== UN_CHANNEL).slice(-5).reverse().map(m => `<div class="row" style="padding:6px 0"><div class="r-main"><span class="r-title ellipsis">${esc(m.text)}</span><span class="r-sub">${fmtDay(m.date)} ${fmtTime(m.date)}</span></div></div>`).join('') || '<p class="muted-text">هنوز پیام گروهی ارسال نشده</p>';
   }
   if (top.page === 'settings' && top.sub === 'profile') {
@@ -3894,12 +3953,16 @@ function bindGlobal() {
       case 'set-title': openTitleDialog(id, el.dataset.chat); return;
       case 'member-menu': memberManageMenu(userById(id), chatById(el.dataset.chat), window.innerWidth / 2, 100); return;
       case 'copy-link': { const c = chatById(id); if (c) copyText(linkURL(c.link)); toast('لینک کپی شد'); return; }
+      case 'send-voice': toggleVoiceRecorder(); return;
+      case 'send-file': { const f = await pickFile(); if (f) doSend({ file: f }); return; }
+      case 'play-voice': playVoice(msgById(id)); return;
+      case 'open-file': openFile(msgById(id)); return;
       case 'join-link': if (el.dataset.code) joinByLink(el.dataset.code); else openLinkJoin(); return;
       case 'edit-photo': { const url = await pickFromGallery(512); if (url) { mutate(db => { const ch = db.chats.find(x => x.id === id); if (ch) ch.avatar = url; }); nav.render(); renderChatList(); } return; }
       case 'edit-about': { const c = chatById(id); const v = await promptDialog('توضیحات', '', { value: c ? c.about || '' : '', multiline: true, okLabel: 'ذخیره' }); if (v === null) return; mutate(db => { const ch = db.chats.find(x => x.id === id); if (ch) ch.about = v; }); nav.render(); toast('ذخیره شد ✓'); return; }
       case 'edit-sign': openEmblemPicker(id); return;
       case 'attack-log': nav.push({ page: 'attacklog', id }); return;
-      case 'attack-stop': { mutate(db => { const a = db.attacks.find(x => x.id === id); if (a && a.status === 'running') attackStop(db, a, CUR); }); toast('حمله متوقف شد'); renderOpenChat(); renderChatList(); renderDrawer(); return; }
+      case 'attack-stop': { if (window.JC_SYNC) { syncTyped('/api/attack-stop', { id }).then(d => { toast('حمله متوقف شد و مهاجم 15 دقیقه سکوت شد'); renderOpenChat(); renderChatList(); renderDrawer(); }).catch(e => toast(e.message)); return; } mutate(db => { const a = db.attacks.find(x => x.id === id); if (a && a.status === 'running') attackStop(db, a, CUR); }); toast('حمله متوقف شد'); renderOpenChat(); renderChatList(); renderDrawer(); return; }
       case 'ghost-user': ghostLogin(id); return;
       case 'delete-account': await deleteAccount(); return;
       case 'privacy-rule': openPrivacyRule(el.dataset.key); return;
@@ -3908,13 +3971,13 @@ function bindGlobal() {
       case 'admin-ghost': ghostLogin(id); return;
       case 'admin-wallet': openWalletAdmin(id); return;
       case 'admin-restrict': openRestrictDialog(id); return;
-      case 'admin-lock': { const c = chatById(id); if (c) { mutate(db => { const ch = db.chats.find(x => x.id === id); ch.locked = !ch.locked; addService(db, id, ch.locked ? '🔒 ارسال پیام توسط مدیریت سایت قفل شد' : '🔓 ارسال پیام باز شد'); }); toast(c.locked ? 'قفل ارسال برداشته شد' : 'ارسال پیام قفل شد 🔒'); nav.render(); } return; }
-      case 'admin-noattack': { const c = chatById(id); if (c) { mutate(db => { const ch = db.chats.find(x => x.id === id); ch.noAttack = !ch.noAttack; }); toast(c.noAttack ? 'حمله به این گروه مجاز شد' : 'حمله به این گروه ممنوع شد'); nav.render(); } return; }
-      case 'admin-deposit': { const uid2 = $('#dep-user').value, amt = Math.round(+$('#dep-amount').value), note = $('#dep-note').value.trim(); if (!(amt > 0)) { toast('مبلغ را وارد کنید'); return; } mutate(db => credit(db, uid2, amt, 'deposit', note || 'واریز مدیریت')); toast(`${fmtMoney(amt)} تومان واریز شد ✓`); nav.render(); return; }
-      case 'ai-limits-save': { const a = +$('#ai-permin').value, b = +$('#ai-perday').value; if (!(a >= 1 && b >= 1)) { toast('اعداد درست وارد کنید'); return; } mutate(db => { db.site.aiPerMin = a; db.site.aiPerDay = b; }); toast('ذخیره شد ✓'); return; }
-      case 'admin-phrase': { const v = await promptDialog('جملهٔ امنیتی جدید', 'این جمله پس از رمز عبور از مدیر پرسیده می‌شود:', { placeholder: 'جملهٔ جدید را بنویسید', okLabel: 'ادامه' }); if (!v || !v.trim()) return; const t = v.trim(); if (await confirmDanger('تغییر جملهٔ امنیتی', 'جملهٔ جدید: «' + t + '»', 'ذخیره', 'اگر این جمله را فراموش کنید، ورود به پنل مدیریت ممکن نیست. مطمئن هستید؟')) { const hh = await sha256('phrase:' + t); mutate(db => { db.site.adminPhraseHash = hh; delete db.site.adminPhrase; }); toast('جملهٔ امنیتی تغییر کرد ✓'); nav.render(); } return; }
-      case 'site-save-earncap': { const v = +$('#site-earncap').value; if (!(v >= 0)) { toast('عدد درست وارد کنید'); return; } mutate(db => { db.site.earnCap = v; }); toast('ذخیره شد ✓'); return; }
-      case 'site-import': { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json'; inp.onchange = async () => { try { const f = inp.files[0]; if (!f) return; const data = JSON.parse(await f.text()); if (!data || !Array.isArray(data.users) || !Array.isArray(data.chats)) throw new Error('bad'); if (!await confirmDanger('بازیابی نسخهٔ پشتیبان', 'تمام داده‌های فعلی با فایل پشتیبان جایگزین می‌شود.', 'ادامه', 'داده‌های فعلی از بین می‌روند و داده‌های نسخهٔ پشتیبان جایگزین می‌شوند. مطمئن هستید؟')) return; migrate(data); localStorage.setItem(DB_KEY, JSON.stringify(data)); location.reload(); } catch (e) { toast('فایل پشتیبان معتبر نیست'); } }; inp.click(); return; }
+      case 'admin-lock': { const c = chatById(id); if (window.JC_SYNC && c) { adminApi('/api/admin/chat', { id, action: c.locked ? 'unlock' : 'lock' }).then(d => { toast(d.message); nav.render(); }).catch(e => toast(e.message)); return; } if (c) { mutate(db => { const ch = db.chats.find(x => x.id === id); ch.locked = !ch.locked; addService(db, id, ch.locked ? '🔒 ارسال پیام توسط مدیریت سایت قفل شد' : '🔓 ارسال پیام باز شد'); }); toast(c.locked ? 'قفل ارسال برداشته شد' : 'ارسال پیام قفل شد 🔒'); nav.render(); } return; }
+      case 'admin-noattack': { const c = chatById(id); if (window.JC_SYNC && c) { adminApi('/api/admin/chat', { id, action: c.noAttack ? 'attackable' : 'noattack' }).then(d => { toast(d.message); nav.render(); }).catch(e => toast(e.message)); return; } if (c) { mutate(db => { const ch = db.chats.find(x => x.id === id); ch.noAttack = !ch.noAttack; }); toast(c.noAttack ? 'حمله به این گروه مجاز شد' : 'حمله به این گروه ممنوع شد'); nav.render(); } return; }
+      case 'admin-deposit': { const uid2 = $('#dep-user').value, amt = Math.round(+$('#dep-amount').value), note = $('#dep-note').value.trim(); if (!(amt > 0)) { toast('مبلغ را وارد کنید'); return; } if (window.JC_SYNC) { adminApi('/api/admin/deposit', { id: uid2, amount: amt, note }).then(d => { toast(d.message); $('#dep-amount').value = ''; nav.render(); }).catch(e => toast(e.message)); return; } mutate(db => credit(db, uid2, amt, 'deposit', note || 'واریز مدیریت')); toast(`${fmtMoney(amt)} تومان واریز شد ✓`); nav.render(); return; }
+      case 'ai-limits-save': { const a = +$('#ai-permin').value, b = +$('#ai-perday').value; if (!(a >= 1 && b >= 1)) { toast('اعداد درست وارد کنید'); return; } if (window.JC_SYNC) { adminApi('/api/admin/site', { aiPerMin: a, aiPerDay: b }).then(d => { DB.site.aiPerMin = a; DB.site.aiPerDay = b; if (SYNC.mirror) SYNC.mirror.site = j(DB.site); toast('ذخیره شد ✓'); }).catch(e => toast(e.message)); return; } mutate(db => { db.site.aiPerMin = a; db.site.aiPerDay = b; }); toast('ذخیره شد ✓'); return; }
+      case 'admin-phrase': { const v = await promptDialog('جملهٔ امنیتی جدید', 'این جمله پس از رمز عبور از مدیر پرسیده می‌شود:', { placeholder: 'جملهٔ جدید را بنویسید', okLabel: 'ادامه' }); if (!v || !v.trim()) return; const t = v.trim(); if (await confirmDanger('تغییر جملهٔ امنیتی', 'جملهٔ جدید: «' + t + '»', 'ذخیره', 'اگر این جمله را فراموش کنید، ورود به پنل مدیریت ممکن نیست. مطمئن هستید؟')) { if (window.JC_SYNC) { adminApi('/api/admin/phrase', { phrase: t }).then(d => { toast(d.message || 'جملهٔ امنیتی تغییر کرد ✓'); nav.render(); }).catch(e => toast(e.message)); return; } const hh = await sha256('phrase:' + t); mutate(db => { db.site.adminPhraseHash = hh; delete db.site.adminPhrase; }); toast('جملهٔ امنیتی تغییر کرد ✓'); nav.render(); } return; }
+      case 'site-save-earncap': { const v = +$('#site-earncap').value; if (!(v >= 0)) { toast('عدد درست وارد کنید'); return; } if (window.JC_SYNC) { adminApi('/api/admin/site', { earnCap: v }).then(() => { DB.site.earnCap = v; if (SYNC.mirror) SYNC.mirror.site = j(DB.site); toast('ذخیره شد ✓'); }).catch(e => toast(e.message)); return; } mutate(db => { db.site.earnCap = v; }); toast('ذخیره شد ✓'); return; }
+      case 'site-import': if (window.JC_SYNC) { toast('بازیابی نسخهٔ پشتیبان فقط از سمت سرور انجام می‌شود'); return; } { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/json'; inp.onchange = async () => { try { const f = inp.files[0]; if (!f) return; const data = JSON.parse(await f.text()); if (!data || !Array.isArray(data.users) || !Array.isArray(data.chats)) throw new Error('bad'); if (!await confirmDanger('بازیابی نسخهٔ پشتیبان', 'تمام داده‌های فعلی با فایل پشتیبان جایگزین می‌شود.', 'ادامه', 'داده‌های فعلی از بین می‌روند و داده‌های نسخهٔ پشتیبان جایگزین می‌شوند. مطمئن هستید؟')) return; migrate(data); localStorage.setItem(DB_KEY, JSON.stringify(data)); location.reload(); } catch (e) { toast('فایل پشتیبان معتبر نیست'); } }; inp.click(); return; }
       case 'auth-tab': authMode = el.dataset.mode; renderAuth(); return;
       case 'auth-photo': authPhoto = await pickFromGallery(256); renderAuthAvatar(); return;
       case 'auth-photo-del': authPhoto = null; renderAuthAvatar(); return;
@@ -3922,7 +3985,7 @@ function bindGlobal() {
       case 'close-drawer': closeDrawer(); return;
       case 'search-open': { const p = $('#list-pane'); p.classList.add('searching'); $('.search-close', p).classList.remove('hidden'); $('#list-search').focus(); renderChatList(); return; }
       case 'search-close': { const p = $('#list-pane'); p.classList.remove('searching'); $('.search-close', p).classList.add('hidden'); $('#list-search').value = ''; renderChatList(); return; }
-      case 'fab': { const b = $('.fab'); const r = b.getBoundingClientRect(); showMenu([{ icon: 'msg', label: 'پیام جدید', onClick: () => nav.push({ page: 'new', type: 'private' }) }, { icon: 'users', label: 'گروه جدید', onClick: () => nav.push({ page: 'new', type: 'group' }) }, { icon: 'mega', label: 'کانال جدید', onClick: () => nav.push({ page: 'new', type: 'channel' }) }, '-', { icon: 'link', label: 'پیوستن به گروه با لینک', onClick: () => openLinkJoin('group') }, { icon: 'link', label: 'پیوستن به کانال با لینک', onClick: () => openLinkJoin('channel') }], r.left, r.top - 170); return; }
+      case 'fab': { const b = $('.fab'); const r = b.getBoundingClientRect(); showMenu([{ icon: 'msg', label: 'پیام جدید', onClick: () => nav.push({ page: 'new', type: 'private' }) }, { icon: 'users', label: 'گروه جدید', onClick: () => nav.push({ page: 'new', type: 'group' }) }, { icon: 'mega', label: 'کانال جدید', onClick: () => nav.push({ page: 'new', type: 'channel' }) }, '-', { icon: 'link', label: 'پیوستن با لینک', onClick: () => openLinkJoin() }], r.left, r.top - 170); return; }
       case 'open-chat': closeDrawer(); mentionState[id] = 0; nav.reset([{ page: 'chat', id }]); return;
       case 'mention-next': gotoNextMention(); return;
       case 'toggle-notif': toggleNotifType(el.dataset.type); return;
@@ -3951,20 +4014,22 @@ function bindGlobal() {
       case 'admin-view-chat': nav.push({ page: 'chat', id }); return;
       case 'admin-del-chat': { const c = chatById(id); if (c) await deleteChat(c, true); return; }
       case 'admin-del-msg': { const m = msgById(id); if (m) { mutate(db => { db.messages = db.messages.filter(x => x.id !== id); }); toast('پیام حذف شد'); nav.render(); } return; }
-      case 'admin-resolve': mutate(db => { const r = db.reports.find(x => x.id === id); if (r) { r.status = 'resolved'; notifyUser(db, r.reporterId, 'report', '✅ **گزارش شما بررسی شد.** از اطلاع‌رسانی شما سپاسگزاریم؛ در صورت نیاز، مدیریت سایت با شما هماهنگ می‌کند.'); } }); toast('بررسی‌شده علامت خورد'); nav.render(); renderDrawer(); return;
-      case 'admin-del-report': mutate(db => { db.reports = db.reports.filter(x => x.id !== id); }); toast('گزارش حذف شد'); nav.render(); return;
+      case 'admin-resolve': if (window.JC_SYNC) { adminApi('/api/admin/report', { id, action: 'resolve' }).then(() => { toast('بررسی‌شده علامت خورد'); nav.render(); renderDrawer(); }).catch(e => toast(e.message)); return; } mutate(db => { const r = db.reports.find(x => x.id === id); if (r) { r.status = 'resolved'; notifyUser(db, r.reporterId, 'report', '✅ **گزارش شما بررسی شد.** از اطلاع‌رسانی شما سپاسگزاریم؛ در صورت نیاز، مدیریت سایت با شما هماهنگ می‌کند.'); } }); toast('بررسی‌شده علامت خورد'); nav.render(); renderDrawer(); return;
+      case 'admin-del-report': if (window.JC_SYNC) { adminApi('/api/admin/report', { id, action: 'delete' }).then(() => { toast('گزارش حذف شد'); nav.render(); }).catch(e => toast(e.message)); return; } mutate(db => { db.reports = db.reports.filter(x => x.id !== id); }); toast('گزارش حذف شد'); nav.render(); return;
       case 'broadcast': {
         const t = $('#bc-text').value.trim(); if (!t) { toast('متن پیام را بنویسید'); return; }
         if (!await confirmDialog('ارسال پیام گروهی', 'این پیام برای همهٔ کاربران ارسال می‌شود.', 'ارسال')) return;
+        if (window.JC_SYNC) { try { const d = await adminApi('/api/admin/broadcast', { text: t }); $('#bc-text').value = ''; toast(`برای ${fa(d.count)} کاربر ارسال شد ✓`); nav.render(); } catch (e) { toast(e.message); } return; }
         const n = mutate(db => { let n = 0; db.users.forEach(u => { if (u.id === ADMIN_ID || u.id === OFFICIAL_ID) return; let pc = db.chats.find(x => x.type === 'private' && x.members.length === 2 && x.members.includes(OFFICIAL_ID) && x.members.includes(u.id)); if (!pc) db.chats.push(pc = { id: 'c' + (++db.seq), type: 'private', title: '', members: [OFFICIAL_ID, u.id], admins: [], owner: null, created: Date.now() }); addMsg(db, pc.id, OFFICIAL_ID, t, { broadcast: true }); n++; }); return n; });
         $('#bc-text').value = ''; toast(`برای ${fa(n)} کاربر ارسال شد ✓`); nav.render(); return;
       }
       case 'broadcast-channel': {
         const t = $('#bc-text').value.trim(); if (!t) { toast('متن پیام را بنویسید'); return; }
+        if (window.JC_SYNC) { try { await adminApi('/api/admin/broadcast', { text: t, channel: true }); $('#bc-text').value = ''; toast('در کانال سازمان ملل منتشر شد ✓'); nav.render(); } catch (e) { toast(e.message); } return; }
         sendMsg(UN_CHANNEL, ADMIN_ID, t, { views: [ADMIN_ID] }); $('#bc-text').value = ''; toast('در کانال سازمان ملل منتشر شد ✓'); nav.render(); return;
       }
-      case 'site-save-welcome': { const t = $('#site-welcome').value.trim(); if (!t) { toast('متن خالی است'); return; } mutate(db => { db.site.welcome = t; }); toast('ذخیره شد ✓'); return; }
-      case 'site-export': download('jahanchaharom-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(DB, null, 2)); toast('نسخهٔ پشتیبان دانلود شد'); return;
+      case 'site-save-welcome': { const t = $('#site-welcome').value.trim(); if (!t) { toast('متن خالی است'); return; } if (window.JC_SYNC) { adminApi('/api/admin/site', { welcome: t }).then(() => { DB.site.welcome = t; if (SYNC.mirror) SYNC.mirror.site = j(DB.site); toast('ذخیره شد ✓'); }).catch(e => toast(e.message)); return; } mutate(db => { db.site.welcome = t; }); toast('ذخیره شد ✓'); return; }
+      case 'site-export': if (window.JC_SYNC) { fetch(SYNC.server + '/api/admin/export', { headers: syncHeaders() }).then(r => r.blob()).then(bl => { const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'jahanchaharom-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); toast('نسخهٔ پشتیبان دانلود شد'); }).catch(() => toast('دانلود ممکن نشد')); return; } download('jahanchaharom-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(DB, null, 2)); toast('نسخهٔ پشتیبان دانلود شد'); return;
       case 'new-chat': closeDrawer(); nav.push({ page: 'new', type: el.dataset.type }); return;
       case 'new-private': closeDrawer(); nav.push({ page: 'new', type: 'private' }); return;
       case 'new-photo': { const p = await pickFromGallery(256); if (p) { newChatPhoto = p; $('#new-avatar').innerHTML = avatarHTML({ name: '؟', avatar: p }); } return; }
@@ -3991,7 +4056,7 @@ function bindGlobal() {
       case 'add-ai': addAIToChat(el.dataset.chat); return;
       case 'mention-user': closeOverlay(); insertMention(id); return;
       case 'open-user-page': closeOverlay(); nav.push({ page: 'user', id }); return;
-      case 'help-official': nav.reset([{ page: 'chat', id: ensurePrivateChat(CUR, OFFICIAL_ID) }]); return;
+      case 'help-official': closeOverlay(); nav.reset([{ page: 'chat', id: ensurePrivateChat(CUR, AI_ID) }]); return;
       case 'settings-sub': nav.push({ page: 'settings', sub: el.dataset.sub }); return;
       case 'logout': closeDrawer(); await logout(); return;
       case 'switch-account': closeDrawer(); switchAccount(id); return;
@@ -4086,8 +4151,709 @@ window.jcBack = () => {
   if (nav.stack.length) { nav.pop(); return true; }
   return false;
 };
+'use strict';
+/* ================= نسخهٔ ۴ — لایهٔ دادهٔ حالت آنلاین =================
+   در حالت آنلاین: حافظهٔ مرورگر دیگر انبار داده نیست (سرور منبع حقیقت است)؛
+   تغییرات محلی خوش‌بینانه اعمال و با sync فرستاده می‌شوند؛ ردشدنِ هر آیتم جداگانه برمی‌گردد؛
+   پیام‌ها پنجره‌ای‌اند (آخرین 50 پیام) و پیام‌های قدیمی‌تر با اسکرول به بالا بارگذاری می‌شوند. */
 
+const V4 = { online: () => !!(window.JC_SYNC && SYNC.on), loadingOlder: {}, fastUntil: 0, lastReason: '' };
 
+/* ---------- ابزار ---------- */
+function memberCountOf(c) { return c ? (c.memberCount != null ? c.memberCount : (c.members || []).length) : 0; }
+function viewCountOf(m) { return m.viewCount != null ? m.viewCount : (m.views || []).length; }
+function commentCountOf(m, c) { if (m.cc != null) return m.cc; return chatMsgs(c.id).filter(x => x.commentTo === m.id).length; }
+function oldestLoadedId(chatId) {
+  let best = null;
+  for (const m of DB.messages) if (m.chatId === chatId && !m._local && (!best || m.id < best)) best = m.id;
+  return best;
+}
+function hasOlder(chatId) { return !!(DB.more && DB.more[chatId]); }
+function syncMarkMsg(m) { if (SYNC.mirror && m && !m._local) SYNC.mirror.msgs[m.id] = j(m); }
+function isDirty(kind, id) {
+  const m = SYNC.mirror; if (!m) return false;
+  if (kind === 'msg') { const x = msgById(id); return !!x && m.msgs[id] !== j(x); }
+  if (kind === 'chat') { const x = chatById(id); return !!x && m.chats[id] !== j(x); }
+  if (kind === 'user') { const x = userById(id); return !!x && m.users[id] !== j(x); }
+  return false;
+}
+
+/* ---------- جایگزین mutateImpl: بدون خواندن/نوشتن localStorage ---------- */
+const __mutateImplLocal = mutateImpl;
+mutateImpl = function (fn) {
+  if (!V4.online()) return __mutateImplLocal(fn);
+  return fn(DB);
+};
+function persistDB() { if (!V4.online()) { try { localStorage.setItem(DB_KEY, j(DB)); } catch (e) { } } }
+function writeDB() { if (!V4.online()) { try { localStorage.setItem(DB_KEY, j(DB)); return true; } catch (e) { return false; } } return true; }
+function readDB() { if (V4.online()) return DB; try { const raw = localStorage.getItem(DB_KEY); if (!raw) return null; const d = JSON.parse(raw); return d && (d.v === 1 || d.v === 2 || d.v === 3) ? d : null; } catch (e) { return null; } }
+
+/* ---------- ساخت پایگاه محلی از حالت سرور ---------- */
+function applyServerState(st) {
+  DB = { users: st.users || [], chats: st.chats || [], messages: (st.messages || []).filter(m => !m._local), reports: st.reports || [], attacks: st.attacks || [], site: st.site || {}, devices: st.devices || {}, folders: st.folders || {}, uc: st.uc || {}, typing: DB && DB.typing || {}, sessions: [], seq: st.seq || 1, v: 3,
+    unread: st.unread || {}, counts: st.counts || {}, more: {} };
+  (st.more || []).forEach(id => { DB.more[id] = true; });
+  if (window.JC_DEBUG) console.log('APPLYSTATE v=' + st.version + ' msgs=' + DB.messages.length);
+  DB.sessions = Object.keys(SYNC.tokens).map(id => ({ id, exp: now() + 30 * DAY }));
+  DB.users.forEach(u => { if (!u.isAI && !u.privacy && u.id === CUR) shapeUser(u); });
+  SYNC.version = st.version || 0;
+  SYNC.epoch = st.epoch || SYNC.epoch || '';
+  SYNC.mirror = takeSnapshot();
+  knownMsgIds = new Set(DB.messages.map(m => m.id));
+}
+function takeSnapshot() {
+  const s = { users: {}, chats: {}, msgs: {}, attacks: j(DB.attacks || []), folders: j(DB.folders && DB.folders[CUR] || []), uc: j(DB.uc && DB.uc[CUR] || {}), site: j(DB.site || {}), reports: j(DB.reports || []) };
+  DB.users.forEach(u => { s.users[u.id] = j(u); });
+  DB.chats.forEach(c => { s.chats[c.id] = j(c); });
+  DB.messages.forEach(m => { if (!m._local) s.msgs[m.id] = j(m); });
+  return s;
+}
+function diffPayload() {
+  const m = SYNC.mirror; if (!m) return null;
+  const out = {};
+  const users = [], chats = [], newMsgs = [], chgMsgs = [], delMsgs = [], delChats = [];
+  DB.users.forEach(u => { if (u.id !== CUR) return; if (m.users[u.id] !== j(u)) users.push(stripUserSync(u)); });
+  DB.chats.forEach(c => { if (m.chats[c.id] !== j(c)) chats.push(c); });
+  const chatIds = new Set(DB.chats.map(c => c.id));
+  Object.keys(m.chats).forEach(id => { if (!chatIds.has(id)) delChats.push(id); });
+  const msgIds = new Set(DB.messages.filter(x => !x._local).map(x => x.id));
+  DB.messages.forEach(msg => { if (msg._local) return; if (!(msg.id in m.msgs)) newMsgs.push(msg); else if (m.msgs[msg.id] !== j(msg)) chgMsgs.push(msg); });
+  Object.keys(m.msgs).forEach(id => { if (!msgIds.has(id)) delMsgs.push(id); });
+  if (users.length) out.users = users;
+  if (chats.length) out.chats = chats;
+  if (newMsgs.length) out.newMsgs = newMsgs;
+  if (chgMsgs.length) out.chgMsgs = chgMsgs;
+  if (delMsgs.length) out.delMsgs = delMsgs;
+  if (delChats.length) out.delChats = delChats;
+  if (m.folders !== j(DB.folders && DB.folders[CUR] || [])) out.folders = { [CUR]: DB.folders[CUR] || [] };
+  if (m.uc !== j(DB.uc && DB.uc[CUR] || {})) out.uc = { [CUR]: DB.uc[CUR] || {} };
+  if (m.reports !== j(DB.reports || [])) out.reports = DB.reports;
+  if (m.site !== j(DB.site || {})) out.site = DB.site;
+  return Object.keys(out).length ? out : null;
+}
+
+/* ---------- اعمال پاسخ سرور ---------- */
+function applyApply(apply) {
+  if (!apply) return;
+  (apply.messages || []).forEach(m => { if (m._local) return; const i = DB.messages.findIndex(x => x.id === m.id); if (i >= 0) DB.messages[i] = m; else DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); });
+  (apply.chats || []).forEach(c => { const i = DB.chats.findIndex(x => x.id === c.id); if (i >= 0) DB.chats[i] = c; else DB.chats.push(c); if (SYNC.mirror) SYNC.mirror.chats[c.id] = j(c); });
+  (apply.users || []).forEach(u => { const i = DB.users.findIndex(x => x.id === u.id); if (i >= 0) DB.users[i] = u; else DB.users.push(u); if (SYNC.mirror) SYNC.mirror.users[u.id] = j(u); });
+  if (apply.wallet && CUR) { const me = userById(CUR); if (me) me.wallet = apply.wallet; }
+}
+function handleRejected(list) {
+  if (!list || !list.length) return false;
+  let changed = false, reason = '';
+  (list || []).forEach(r => {
+    if (r.reason && !reason) reason = r.reason;
+    if (r.drop) {
+      if (r.kind === 'msg') { if (DB.messages.some(x => x.id === r.id)) { DB.messages = DB.messages.filter(x => x.id !== r.id); changed = true; } if (SYNC.mirror) delete SYNC.mirror.msgs[r.id]; }
+      else if (r.kind === 'chat') { if (DB.messages.some(x => x.chatId === r.id)) { DB.messages = DB.messages.filter(x => x.chatId !== r.id); changed = true; } if (DB.chats.some(x => x.id === r.id)) { DB.chats = DB.chats.filter(x => x.id !== r.id); changed = true; } if (SYNC.mirror) delete SYNC.mirror.chats[r.id]; }
+      else if (r.kind === 'user') { const u = userById(r.id); if (u && r.id !== CUR) { DB.users = DB.users.filter(x => x.id !== r.id); changed = true; } }
+      else if (r.kind === 'report') { if (DB.reports.some(x => x.id === r.id)) { DB.reports = DB.reports.filter(x => x.id !== r.id); changed = true; } }
+    }
+    const e = r.entity;
+    if (e) {
+      if (r.kind === 'user') { const i = DB.users.findIndex(x => x.id === e.id); if (i >= 0) DB.users[i] = e; else DB.users.push(e); if (SYNC.mirror) SYNC.mirror.users[e.id] = j(e); changed = true; }
+      if (r.kind === 'chat') { const i = DB.chats.findIndex(x => x.id === e.id); if (i >= 0) DB.chats[i] = e; else DB.chats.push(e); if (SYNC.mirror) SYNC.mirror.chats[e.id] = j(e); changed = true; }
+      if (r.kind === 'msg') { const i = DB.messages.findIndex(x => x.id === e.id); if (i >= 0) DB.messages[i] = e; else DB.messages.push(e); if (SYNC.mirror) SYNC.mirror.msgs[e.id] = j(e); changed = true; }
+    }
+  });
+  if (reason && reason !== V4.lastReason) { V4.lastReason = reason; toast(reason, 3200); setTimeout(() => { if (V4.lastReason === reason) V4.lastReason = ''; }, 3500); }
+  return changed;
+}
+function markSynced(pl, maps, snapshot) {
+  // موجودیتی که سرور نسخهٔ نهایی‌اش را داده (apply) از قبل در آینه است؛ برای بقیه:
+  // اگر حین ارسال تغییر نکرده → آینه = نسخهٔ فعلی؛ اگر تغییر کرده → کثیف می‌ماند و دوباره ارسال می‌شود
+  const m = SYNC.mirror; if (!m) return;
+  const id2 = id => maps[id] || id;
+  const same = (kind, id) => { const cur = kind === 'user' ? userById(id) : kind === 'chat' ? chatById(id2(id)) : msgById(id2(id)); return !!cur && j(cur) === snapshot[kind + ':' + id2(id)]; };
+  (pl.users || []).forEach(u => { if (m.users[u.id] !== undefined || userById(u.id)) { const cur = userById(u.id); if (cur) m.users[u.id] = j(cur); } });
+  (pl.chats || []).forEach(c => { if (same('chat', c.id)) { m.chats[id2(c.id)] = j(chatById(id2(c.id))); } });
+  (pl.newMsgs || []).concat(pl.chgMsgs || []).forEach(m2 => { if (same('msg', m2.id)) m.msgs[id2(m2.id)] = j(msgById(id2(m2.id))); });
+  (pl.delMsgs || []).forEach(id => { if (!msgById(id2(id))) delete m.msgs[id2(id)]; });
+  (pl.delChats || []).forEach(id => { if (!chatById(id2(id))) delete m.chats[id2(id)]; });
+  if (pl.folders) m.folders = j(DB.folders && DB.folders[CUR] || []);
+  if (pl.uc) m.uc = j(DB.uc && DB.uc[CUR] || {});
+  if (pl.site) m.site = j(DB.site || {});
+  if (pl.reports) m.reports = j(DB.reports || []);
+}
+
+/* ---------- چرخهٔ همگام‌سازی ---------- */
+function scheduleSync() { if (!SYNC.on) return; clearTimeout(syncTimer); syncTimer = setTimeout(runSync, 350); }
+async function runSync() {
+  if (!SYNC.on || SYNC.pumping || !CUR || !SYNC.mirror) return;
+  SYNC.pumping = true;
+  try {
+    const payload = diffPayload();
+    if (payload) {
+      const snapshot = {};
+      (payload.users || []).forEach(u => { snapshot['user:' + u.id] = j(u); });
+      (payload.chats || []).forEach(c => { snapshot['chat:' + c.id] = j(c); });
+      (payload.newMsgs || []).concat(payload.chgMsgs || []).forEach(mm => { snapshot['msg:' + mm.id] = j(mm); });
+      const d = await api('/api/sync', payload);
+      SYNC.epoch = d.epoch || SYNC.epoch;
+      applyMaps(d.maps || {});
+      applyApply(d.apply);
+      const changed = handleRejected(d.rejected);
+      markSynced(payload, d.maps || {}, snapshot);
+      if (changed || (d.apply && (d.apply.messages || []).length)) { syncRefresh(true); }
+    }
+    SYNC.online = true; if (SYNC.netToast) { SYNC.netToast = false; toast('اتصال برقرار شد ✓'); }
+  } catch (e) {
+    if (e.status === 401) forceSyncLogout('نشست شما پایان یافت؛ دوباره وارد شوید');
+    else if (e.status === 403) { toast(e.message || 'اجازهٔ این کار را ندارید'); await reloadAll(); }
+    else { SYNC.online = false; if (!SYNC.netToast) { SYNC.netToast = true; toast('ارتباط با سرور برقرار نشد؛ تا وصل‌شدن تلاش می‌شود'); } }
+  } finally {
+    SYNC.pumping = false;
+    // تغییراتی که حین ارسال انجام شدند دوباره بررسی و ارسال شوند
+    if (SYNC.on && CUR && SYNC.mirror && diffPayload()) scheduleSync();
+    if (SYNC.on && CUR && SYNC.mirror) pollDelta(); // تغییرات هم‌زمان سرور بلافاصله گرفته شود
+  }
+}
+async function reloadAll() {
+  const d = await api('/api/state?since=0');
+  const keep = CUR;
+  applyServerState(d);
+  CUR = keep || d.me;
+  if (nav.stack.length) nav.render(); else renderChatList();
+  renderDrawer();
+}
+async function pollDelta() {
+  if (!SYNC.on || !CUR || SYNC.pumping) return;
+  try {
+    const d = await api('/api/state?since=' + SYNC.version + (SYNC.epoch ? '&ep=' + SYNC.epoch : ''));
+    if ((d.epoch && d.epoch !== SYNC.epoch) || ('serverTime' in d)) { // پاسخ کامل (نه دلتا)
+      const keep = CUR; applyServerState(d); CUR = keep || d.me;
+      if (nav.stack.length) nav.render(); else renderChatList();
+      renderDrawer();
+      return;
+    }
+    if (d.version <= SYNC.version) return;
+    let changed = false;
+    const put = (list, arr, kind, key) => list.forEach(x => {
+      const i = arr.findIndex(y => y.id === x.id);
+      if (i >= 0) {
+        if (isDirty(kind, x.id)) return; // تغییر محلیِ در انتظار ارسال؛ رونوشت سرور بعد از sync می‌آید
+        if (j(arr[i]) !== j(x)) { arr[i] = x; if (SYNC.mirror) SYNC.mirror[key][x.id] = j(x); changed = true; }
+      } else { arr.push(x); if (SYNC.mirror) SYNC.mirror[key][x.id] = j(x); changed = true; }
+    });
+    put(d.users || [], DB.users, 'user', 'users');
+    put(d.chats || [], DB.chats, 'chat', 'chats');
+    // پیام‌های قدیمی‌تر از پنجرهٔ بارگذاری‌شده (مثلاً به‌خاطر رسید ✓✓) نادیده گرفته می‌شوند؛ با «پیام‌های قدیمی‌تر» می‌آیند
+    const inWindow = m => {
+      if (!DB.more[m.chatId]) return true;
+      const seq = id => { const n = +String(id).slice(1); return isNaN(n) ? null : n; };
+      const s = seq(m.id); if (s === null) return true;
+      let min = Infinity;
+      DB.messages.forEach(x => { if (x.chatId === m.chatId && !x._local) { const n = seq(x.id); if (n !== null && n < min) min = n; } });
+      return !(min !== Infinity && s < min);
+    };
+    const inMsgs = (d.messages || []).filter(inWindow);
+    const fresh = inMsgs.filter(m => !knownMsgIds.has(m.id));
+    put(inMsgs, DB.messages, 'msg', 'msgs');
+    inMsgs.forEach(m => knownMsgIds.add(m.id));
+    const top = nav.top();
+    const openTouched = !!(top && top.page === 'chat' && (inMsgs.some(m => m.chatId === top.id) || (d.chats || []).some(c => c.id === top.id) ||
+      ((d.users || []).length && chatById(top.id) && chatById(top.id).type === 'private' && (d.users || []).some(u => chatById(top.id).members.includes(u.id)))));
+    ((d.del || {}).messages || []).forEach(id => { if (DB.messages.some(x => x.id === id) && !isDirty('msg', id)) { DB.messages = DB.messages.filter(x => x.id !== id); if (SYNC.mirror) delete SYNC.mirror.msgs[id]; changed = true; } });
+    ((d.del || {}).chats || []).forEach(id => { if (DB.chats.some(x => x.id === id) && !isDirty('chat', id)) { DB.chats = DB.chats.filter(x => x.id !== id); DB.messages = DB.messages.filter(x => x.chatId !== id); if (SYNC.mirror) { delete SYNC.mirror.chats[id]; } changed = true; } });
+    ((d.del || {}).users || []).forEach(id => { if (DB.users.some(x => x.id === id)) { DB.users = DB.users.filter(x => x.id !== id); changed = true; } });
+    ((d.del || {}).reports || []).forEach(id => { if (DB.reports.some(x => x.id === id)) { DB.reports = DB.reports.filter(x => x.id !== id); changed = true; } });
+    if (d.site) { DB.site = d.site; if (SYNC.mirror) SYNC.mirror.site = j(DB.site); changed = true; }
+    if (d.attacks) { DB.attacks = d.attacks; if (SYNC.mirror) SYNC.mirror.attacks = j(DB.attacks); changed = true; }
+    if (d.reports) { DB.reports = d.reports; if (SYNC.mirror) SYNC.mirror.reports = j(DB.reports); changed = true; }
+    if (d.folders) { DB.folders = { ...DB.folders, ...d.folders }; if (SYNC.mirror) SYNC.mirror.folders = j(DB.folders && DB.folders[CUR] || []); changed = true; }
+    if (d.uc) { DB.uc = { ...DB.uc, ...d.uc }; if (SYNC.mirror) SYNC.mirror.uc = j(DB.uc && DB.uc[CUR] || {}); changed = true; }
+    if (d.devices) { DB.devices = { ...DB.devices, ...d.devices }; changed = true; }
+    if (d.unread) { DB.unread = Object.assign({}, DB.unread || {}, d.unread); changed = true; }
+    SYNC.version = d.version;
+    if (changed || fresh.length) {
+      syncRefresh(openTouched);
+      if (fresh.length) afterIncoming([...new Set(fresh.map(m => m.chatId))]);
+    }
+  } catch (e) {
+    if (e.status === 401) forceSyncLogout('نشست شما پایان یافت؛ دوباره وارد شوید');
+  }
+}
+function syncRefresh(openChatChanged) {
+  renderChatList();
+  renderDrawer();
+  const top = nav.top();
+  if (openChatChanged && top && top.page === 'chat') { renderOpenChat(); renderAttackBar(); }
+  const me = userById(CUR);
+  if (me && me.wallet) renderDrawerWallet();
+}
+let pollTimerV4 = null;
+function startSyncPolling() {
+  if (SYNC.pollTimer) clearInterval(SYNC.pollTimer);
+  if (pollTimerV4) clearTimeout(pollTimerV4);
+  const tick = () => {
+    if (!document.hidden && CUR && !document.hidden) pollDelta();
+    const fast = Date.now() < V4.fastUntil || !!$('.chat-page');
+    pollTimerV4 = setTimeout(tick, fast ? 1200 : 3000);
+  };
+  pollTimerV4 = setTimeout(tick, 800);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pollDelta(); });
+  window.addEventListener('online', pollDelta);
+}
+async function syncTyped(path, body) {
+  const d = await api(path, body);
+  if (d.user) { const i = DB.users.findIndex(x => x.id === d.user.id); if (i >= 0) DB.users[i] = d.user; else DB.users.push(d.user); if (SYNC.mirror) SYNC.mirror.users[d.user.id] = j(d.user); }
+  if (d.chat) { const i = DB.chats.findIndex(x => x.id === d.chat.id); if (i >= 0) DB.chats[i] = d.chat; else DB.chats.push(d.chat); if (SYNC.mirror) SYNC.mirror.chats[d.chat.id] = j(d.chat); }
+  if (d.attacks) { DB.attacks = d.attacks; if (SYNC.mirror) SYNC.mirror.attacks = j(DB.attacks); }
+  if (d.messages) (d.messages || []).forEach(m => { const i = DB.messages.findIndex(x => x.id === m.id); if (i >= 0) DB.messages[i] = m; else DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); });
+  if (d.unread) DB.unread = Object.assign({}, DB.unread || {}, d.unread);
+  if (d.epoch) SYNC.epoch = d.epoch;
+  // نسخهٔ سرور فقط از طریق دلتا جلو می‌رود؛ وگرنه تغییراتی که هم‌زمان در سرور رخ داده‌اند از دست می‌روند
+  if (SYNC.on && CUR) setTimeout(pollDelta, 0);
+  return d;
+}
+
+/* ---------- خواندن/نخوانده (سمت سرور) ---------- */
+function unreadCount(chatId, userId) {
+  if (!V4.online()) {
+    const st = uc(chatId, userId), since = st.readAt || 0, c = st.clearedAt || 0;
+    return chatMsgs(chatId).filter(m => m.date > since && m.date > c && m.senderId !== userId && !m.svc).length;
+  }
+  return (DB.unread && DB.unread[chatId]) || 0;
+}
+function markRead(chatId, userId) {
+  if (!V4.online()) {
+    const r = mutate(db => {
+      const chat = db.chats.find(c => c.id === chatId);
+      if (!chat || !chat.members.includes(userId)) return false;
+      db.uc[userId] = db.uc[userId] || {};
+      const st = db.uc[userId][chatId] || (db.uc[userId][chatId] = {});
+      const u = db.users.find(x => x.id === userId);
+      const receipts = getSettings(u).readReceipts;
+      let changed = false;
+      const msgs = db.messages.filter(m => m.chatId === chatId);
+      const maxDate = msgs.reduce((a, m) => Math.max(a, m.date), 0);
+      if (maxDate > (st.readAt || 0)) { st.readAt = maxDate; changed = true; }
+      if (receipts) for (const m of msgs) {
+        if (m.senderId === userId || m.svc) continue;
+        if (chat.type === 'channel') { if (!m.views) m.views = []; if (!m.views.includes(userId)) { m.views.push(userId); changed = true; } }
+        else { if (!m.readBy) m.readBy = []; if (!m.readBy.includes(userId)) { m.readBy.push(userId); changed = true; } }
+      }
+      return changed;
+    });
+    return r;
+  }
+  const chat = chatById(chatId); if (!chat || !chat.members.includes(userId)) return false;
+  DB.uc[userId] = DB.uc[userId] || {};
+  const st = DB.uc[userId][chatId] || (DB.uc[userId][chatId] = {});
+  const maxDate = chatMsgs(chatId).reduce((a, m) => Math.max(a, m.date), 0);
+  let changed = false;
+  if (maxDate > (st.readAt || 0)) { st.readAt = maxDate; changed = true; }
+  if (getSettings(userById(userId)).readReceipts) chatMsgs(chatId).forEach(m => { if (m.senderId === userId || m.svc || m._local) return; if (chat.type === 'channel') { m.views = m.views || []; if (!m.views.includes(userId)) { m.views.push(userId); syncMarkMsg(m); } } else { m.readBy = m.readBy || []; if (!m.readBy.includes(userId)) { m.readBy.push(userId); syncMarkMsg(m); } } });
+  if (DB.unread) DB.unread[chatId] = 0;
+  if (changed) { mutate(() => true); renderChatList(); }
+  return changed;
+}
+
+/* ---------- بارگذاری پیام‌های قدیمی‌تر ---------- */
+async function loadOlder(chatId) {
+  if (!V4.online() || V4.loadingOlder[chatId] || !hasOlder(chatId)) return false;
+  V4.loadingOlder[chatId] = true;
+  const el = $('#msgs'), page = $('.chat-page');
+  const prevH = el ? el.scrollHeight : 0, prevTop = el ? el.scrollTop : 0;
+  try {
+    const oldest = oldestLoadedId(chatId);
+    const d = await api('/api/chats/' + encodeURIComponent(chatId) + '/history?before=' + encodeURIComponent(oldest || ''));
+    const got = d.messages || [];
+    if (got.length) {
+      got.forEach(m => { if (!msgById(m.id) && !m._local) { DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); knownMsgIds.add(m.id); } });
+      DB.messages.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    }
+    if (!d.more) DB.more[chatId] = false;
+    if (page && page.dataset.chat === chatId) {
+      renderMsgs();
+      const el2 = $('#msgs');
+      if (el2) el2.scrollTop = prevTop + (el2.scrollHeight - prevH);
+    }
+    return got.length > 0;
+  } catch (e) { return false; }
+  finally { V4.loadingOlder[chatId] = false; }
+}
+
+/* ---------- قواعد حریم خصوصی با پرچم‌های سرور ---------- */
+function privacyAllows(target, key, actorId) {
+  if (!target || target.isAI || isOfficial(target)) return true;
+  if (isAdminUser(userById(actorId))) return true;
+  if (actorId === target.id) return true;
+  if (V4.online() && target.allow) return !!target.allow[key];
+  if ((target.blocked || []).includes(actorId)) return false;
+  const rule = target.privacy[key] || 'all', X = target.privacy[key + 'X'] || [];
+  return rule === 'nobody' ? X.includes(actorId) : !X.includes(actorId);
+}
+
+/* ---------- پیدا کردن کاربر با آیدی: اول حافظه، بعد سرور ---------- */
+const __wireIdSearch = wireIdSearch;
+wireIdSearch = function (input, cb) {
+  if (!V4.online()) return __wireIdSearch(input, cb);
+  if (!input) return;
+  let t = null, seq = 0;
+  const run = async () => {
+    const my = ++seq, q = input.value.trim();
+    cb(q);
+    const r = findUserByQuery(q);
+    if (r.status !== 'none') return;
+    try {
+      const d = await api('/api/users/find?q=' + encodeURIComponent(r.id));
+      if (my !== seq || !d.user) return;
+      const i = DB.users.findIndex(x => x.id === d.user.id);
+      if (i >= 0) DB.users[i] = d.user; else DB.users.push(d.user);
+      if (SYNC.mirror) SYNC.mirror.users[d.user.id] = j(d.user);
+      cb(q);
+    } catch (e) { }
+  };
+  input.oninput = () => { clearTimeout(t); t = setTimeout(run, 300); };
+  input.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(t); run(); } };
+};
+'use strict';
+/* ================= نسخهٔ ۴ — امکانات جدید و اصلاح رابط‌ها =================
+   هر تابع فقط در حالت آنلاین رفتار تازه دارد؛ حالت آفلاین (local.html) دست‌نخورده می‌ماند. */
+
+/* ---------- حضور: آنلاین بودن از سرور ---------- */
+const __isOnline = isOnline;
+isOnline = u => !!u && (V4.online() ? !!u.online : !!u.online && Date.now() - (u.lastSeen || 0) < 90000);
+
+/* ---------- پیام سیستمی/اعلان: در حالت آنلاین فقط سرور می‌سازد ---------- */
+const __addService = addService;
+addService = function (db, chatId, text) { return V4.online() ? null : __addService(db, chatId, text); };
+const __notifyUser = notifyUser;
+notifyUser = function (db, userId, type, text) { return V4.online() ? false : __notifyUser(db, userId, type, text); };
+const __notifyAdmin = notifyAdmin;
+notifyAdmin = function (db, text) { if (V4.online()) return; __notifyAdmin(db, text); };
+tryCommand = function () { return false; };               // دستورات گروهی در حالت آنلاین سمت سرور اجرا می‌شوند
+onAttackMessage = function () { };                        // شمارش کلمات حمله سمت سرور است
+scheduleAIReply = function () { };                        // پاسخ دستیار با /api/ai/ask
+const __registerDevice = registerDevice, __touchDevice = touchDevice;
+registerDevice = function (id) { if (!V4.online()) __registerDevice(id); };
+touchDevice = function () { if (!V4.online()) __touchDevice(); };
+
+/* ---------- دستگاه‌ها: نشست‌های واقعی از سرور ---------- */
+const __killDevice = killDevice, __killOther = killOtherDevices;
+killDevice = async function (sid) {
+  if (!V4.online()) return __killDevice(sid);
+  if (!canKillOthers(CUR)) { toast('برای امنیت، تا 24 ساعت پس از ورود نمی‌توانید نشست‌های دیگر را پایان دهید'); return; }
+  if (!await confirmDialog('پایان نشست', 'این نشست از حساب شما خارج می‌شود.', 'پایان دادن', true)) return;
+  try { const d = await api('/api/devices/kill', { sid }); DB.devices = { ...DB.devices, ...d.devices }; nav.render(); toast('نشست پایان یافت'); } catch (e) { toast(e.message); }
+};
+killOtherDevices = async function () {
+  if (!V4.online()) return __killOther();
+  if (!canKillOthers(CUR)) { toast('برای امنیت، تا 24 ساعت پس از ورود نمی‌توانید نشست‌های دیگر را پایان دهید'); return; }
+  if (!await confirmDialog('خروج از سایر دستگاه‌ها', 'همهٔ نشست‌های دیگر این حساب پایان می‌یابند و باید دوباره وارد شوند.', 'خروج از همه', true)) return;
+  try { const d = await api('/api/devices/kill-all', {}); DB.devices = { ...DB.devices, ...d.devices }; nav.render(); toast('از سایر دستگاه‌ها خارج شد ✓'); } catch (e) { toast(e.message); }
+};
+
+/* ---------- پیوستن با لینک (فقط از سمت سرور) ---------- */
+joinByLink = async function (code) {
+  if (!V4.online()) return __joinByLink(code);
+  try {
+    const d = await api('/api/join', { code });
+    const c = d.chat;
+    const i = DB.chats.findIndex(x => x.id === c.id); if (i >= 0) DB.chats[i] = c; else DB.chats.push(c); if (SYNC.mirror) SYNC.mirror.chats[c.id] = j(c);
+    (d.messages || []).forEach(m => { if (!msgById(m.id)) { DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); knownMsgIds.add(m.id); } });
+    DB.more = DB.more || {}; DB.more[c.id] = chatMsgs(c.id).length < ((d.messages || []).length);
+    DB.unread = DB.unread || {}; DB.unread[c.id] = (d.messages || []).filter(m => m.senderId !== CUR && !m.svc).length;
+    toast('به ' + (c.type === 'group' ? 'گروه' : 'کانال') + ' «' + stripMd(chatDisplayTitle(c)) + '» پیوستید ✓');
+    nav.reset([{ page: 'chat', id: c.id }]);
+    renderChatList();
+  } catch (e) { toast(e.message || 'لینک معتبر نیست'); }
+}
+const __joinByLink = joinByLink;
+function openLinkJoin() {
+  promptDialog('پیوستن با لینک', 'لینک گروه یا کانال را وارد کنید (مثل https://w.s/xxxxx.xxxxx.xxxxx):', { placeholder: 'https://w.s/xxxxx.xxxxx.xxxxx', okLabel: 'پیوستن' }).then(v => {
+    if (!v) return;
+    const code = parseLinkCode(v);
+    if (!code) { toast('لینک معتبر نیست'); return; }
+    joinByLink(code);
+  });
+}
+
+/* ---------- هوش مصنوعی واقعی ---------- */
+function aiPrivateChatId() { return privateWith(aiUser()) ? privateWith(aiUser()).id : null; }
+async function aiAsk(text) {
+  const chatId = aiPrivateChatId(); if (!chatId) return;
+  const tmp = { id: 'tl' + rand(12), chatId, senderId: CUR, text, date: now(), _local: true };
+  DB.messages.push(tmp);
+  if (SYNC.mirror) SYNC.mirror.msgs[tmp.id] = j(tmp);
+  DB.typing[chatId] = { userId: AI_ID, until: now() + 30000 };
+  V4.fastUntil = now() + 15000;
+  refreshChat(chatId); renderChatList();
+  try {
+    const d = await api('/api/ai/ask', { text });
+    DB.messages = DB.messages.filter(m => m.id !== tmp.id); if (SYNC.mirror) delete SYNC.mirror.msgs[tmp.id];
+    (d.messages || []).forEach(m => { if (!msgById(m.id)) DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); knownMsgIds.add(m.id); });
+    if (d.epoch) SYNC.epoch = d.epoch; if (SYNC.on && CUR) setTimeout(pollDelta, 0);
+    if (d.ai === false) {
+      toast(d.reason || 'دستیار هوشمند فعلاً در دسترس نیست');
+      // پاسخ آفلاینِ راهنما (فقط روی همین دستگاه نمایش داده می‌شود)
+      const fb = Object.assign(addMsg(DB, chatId, AI_ID, aiAnswer(text)), { _local: true });
+      if (SYNC.mirror) SYNC.mirror.msgs[fb.id] = j(fb);
+    }
+  } catch (e) {
+    DB.messages = DB.messages.filter(m => m.id !== tmp.id); if (SYNC.mirror) delete SYNC.mirror.msgs[tmp.id];
+    delete tmp._local; DB.messages.push(tmp);
+    toast(e.message || 'دستیار در دسترس نیست');
+    if (e.status === 429 || e.status === 503) { const fb = Object.assign(addMsg(DB, chatId, AI_ID, aiAnswer(text)), { _local: true }); if (SYNC.mirror) SYNC.mirror.msgs[fb.id] = j(fb); }
+    else scheduleSync();
+  } finally { delete DB.typing[chatId]; refreshChat(chatId); }
+}
+const __doSend = doSend;
+doSend = function (extra) {
+  if (!V4.online()) return __doSend(extra);
+  const inp = $('#composer-input');
+  const text = inp ? inp.value.trim() : '';
+  const c = chatById(($('.chat-page') || {}).dataset ? $('.chat-page').dataset.chat : null);
+  if (c && c.type === 'private' && c.members.includes(AI_ID)) {
+    if (!text) return;
+    if (inp) { inp.value = ''; delete drafts[c.id]; inp.style.height = 'auto'; $('#send-btn').disabled = true; }
+    aiAsk(text);
+    return;
+  }
+  return __doSend(extra);
+};
+async function translateMsg(m) {
+  if (!V4.online()) { toast('ترجمه فقط در حالت آنلاین ممکن است'); return; }
+  const md = modal({ title: 'ترجمه به انگلیسی', body: '<div class="muted-text" id="tr-box">در حال ترجمه…</div>', buttons: [{ label: 'بستن', onClick: () => { } }] });
+  try {
+    const d = await api('/api/ai/translate', { text: m.text });
+    const box = $('#tr-box', md.wrap); if (box) { box.classList.remove('muted-text'); box.innerHTML = mdToHtml(d.text); }
+  } catch (e) { const box = $('#tr-box', md.wrap); if (box) box.textContent = e.message || 'ترجمه ممکن نشد'; }
+}
+
+/* ---------- ارسال به...: بدون فهرست همهٔ کاربران ---------- */
+const __openForward = openForward;
+openForward = function (m) {
+  if (!V4.online()) return __openForward(m);
+  const srcChat = chatById(m.chatId);
+  const label = m.fwd || ((m.senderId === CUR ? 'شما' : senderName(m, srcChat)) + (srcChat && srcChat.type !== 'private' ? ' — ' + srcChat.title : ''));
+  const chats = DB.chats.filter(c => c.id !== m.chatId && (c.type !== 'private' ? canPost(c, CUR) : !(c.members || []).some(x => isOfficial(userById(x)))));
+  const send = chatId => { sendMsg(chatId, CUR, m.text, { fwd: label, photo: m.photo }); closeOverlay(); toast('ارسال شد ✓'); renderChatList(); if (nav.top() && nav.top().page === 'chat' && nav.top().id === chatId) renderOpenChat(); };
+  const body = `<div class="search-wrap" style="margin:0 0 8px">${icon('hash', 'sm')}<input id="fw-search" inputmode="numeric" placeholder="آیدی عددی کاربر" autocomplete="off"></div><div id="fw-list" style="min-height:44px"></div>
+    <div class="section-title">گفتگوهای من</div><div style="max-height:40vh;overflow-y:auto;margin:0 -8px">${chats.map((c, i) => `<button class="user-pick" data-f="${i}">${chatAvatar(c)}<div class="up-main"><b>${esc(chatDisplayTitle(c))}</b><span>${c.type === 'group' ? 'گروه' : c.type === 'channel' ? 'کانال' : 'خصوصی'}</span></div>${icon('fwd', 'sm flip')}</button>`).join('') || '<div class="muted-text" style="padding:8px">گفتگوی دیگری نیست</div>'}</div>`;
+  const md = modal({ title: 'ارسال به...', body, buttons: [{ label: 'لغو', onClick: () => { } }] });
+  $$('[data-f]', md.wrap).forEach(b => b.onclick = () => send(chats[+b.dataset.f].id));
+  const list = $('#fw-list', md.wrap);
+  const draw = q => { const r = findUserByQuery(q); list.innerHTML = r.status === 'ok' ? userResultHTML(Object.assign({}, r, { user: Object.assign({}, r.user, { blocked: [] }) }), 'msg') : userResultHTML(r, 'msg'); };
+  wireIdSearch($('#fw-search', md.wrap), q => draw(q));
+  list.onclick = e => { const el = e.target.closest('[data-pick]'); if (!el) return; const id = el.dataset.pick; if (privacyAllows(userById(id), 'msg', CUR)) send(ensurePrivateChat(CUR, id)); else toast('این کاربر اجازهٔ دریافت پیام از شما را ندارد'); };
+  draw('');
+};
+
+/* ---------- کارهای مدیر سایت از طریق سرور ---------- */
+async function adminApi(path, body) { const d = await api(path, body); if (d.user) { const i = DB.users.findIndex(x => x.id === d.user.id); if (i >= 0) DB.users[i] = d.user; else DB.users.push(d.user); if (SYNC.mirror) SYNC.mirror.users[d.user.id] = j(d.user); } if (d.chat) { const i = DB.chats.findIndex(x => x.id === d.chat.id); if (i >= 0) DB.chats[i] = d.chat; else DB.chats.push(d.chat); if (SYNC.mirror) SYNC.mirror.chats[d.chat.id] = j(d.chat); } if (d.messages) (d.messages || []).forEach(m => { if (!msgById(m.id)) { DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); } }); if (d.version) SYNC.version = d.version; return d; }
+const __setBan = setBan;
+setBan = async function (id, until) {
+  if (!V4.online()) return __setBan(id, until);
+  const u = userById(id); if (!u) return;
+  if (until !== null && !await confirmDialog('بن کاربر', `${u.name} تا ${until >= FOREVER ? 'همیشه' : fmtDay(until) + ' ساعت ' + fmtTime(until)} نمی‌تواند وارد حسابش شود.`, 'بن', true)) return;
+  try { const d = await adminApi('/api/admin/ban', { id, until: until === null ? null : until }); toast(d.message || 'انجام شد'); nav.render(); renderDrawer(); } catch (e) { toast(e.message); }
+};
+const __openRestrictDialog = openRestrictDialog;
+openRestrictDialog = function (id) {
+  if (!V4.online()) return __openRestrictDialog(id);
+  const u = userById(id); if (!u) return;
+  const keys = [['msg', 'ارسال پیام'], ['attack', 'حمله به گروه‌ها'], ['create', 'ساخت گروه/کانال'], ['earn', 'کسب تومان']];
+  const opts = [[0, 'بدون محدودیت'], [HOUR, '1 ساعت'], [DAY, '1 روز'], [7 * DAY, '7 روز'], [30 * DAY, '30 روز'], ['inf', 'دائمی']];
+  const md = modal({ title: `محدودیت‌های ${esc(u.name)}`, body: keys.map(([k, l]) => { const cur = u.restrict[k] || 0; const on = cur > Date.now(); const val = on ? (cur >= FOREVER ? 'inf' : 'tmp') : '0'; return `<div class="row"><div class="r-main"><span class="r-title">${l}</span>${on ? `<span class="r-sub">${cur >= FOREVER ? 'دائمی' : 'تا ' + fmtDay(cur) + ' ' + fmtTime(cur)}</span>` : ''}</div><select class="input rs-sel" data-rk="${k}" style="width:150px;padding:6px 10px">${opts.map(([d, l2]) => `<option value="${d}" ${(val === 'inf' && d === 'inf') || (val === 'tmp' && d !== 'inf' && d !== 0) || (val === '0' && d === 0) ? 'selected' : ''}>${l2}</option>`).join('')}</select></div>`; }).join(''), buttons: [{ label: 'لغو', onClick: () => { } }, { label: 'ذخیره', cls: 'primary', onClick: async w => { const r = {}; $$('[data-rk]', w).forEach(sel => { r[sel.dataset.rk] = sel.value; }); try { await adminApi('/api/admin/restrict', { id, restrict: r }); toast('محدودیت‌ها ذخیره شد'); nav.render(); } catch (e) { toast(e.message); return true; } } }] });
+};
+const __openWalletAdmin = openWalletAdmin;
+openWalletAdmin = function (id) {
+  if (!V4.online()) return __openWalletAdmin(id);
+  const u = userById(id); if (!u) return;
+  const md = modal({ title: `کیف پول ${esc(u.name)}`, body: `<div class="muted-text" style="margin-bottom:8px">موجودی فعلی: <b>${fmtMoney(u.wallet.balance)} تومان</b></div><div class="field"><label>واریز تومان</label><div style="display:flex;gap:6px"><input class="input ltr" id="wa-amt" type="number" min="0" placeholder="مبلغ" style="flex:1"><input class="input" id="wa-note" placeholder="توضیح (اختیاری)" style="flex:1"></div></div><div class="field"><label>سقف کسب در هر 10 ثانیه</label><div style="display:flex;gap:6px;align-items:center"><input class="input ltr" id="wa-cap" type="number" min="0" max="50" value="${earnCapOf(u)}" style="width:110px"><button class="btn ghost sm" id="wa-cap-default">پیش‌فرض سایت</button></div></div>`, buttons: [{ label: 'بستن', onClick: () => { } }, { label: 'ذخیرهٔ سقف', cls: 'ghost', onClick: async w => { const v = +w.querySelector('#wa-cap').value; if (!(v >= 0)) { toast('عدد درست وارد کنید'); return true; } try { await adminApi('/api/admin/deposit', { id, amount: 0, cap: v }); toast('سقف ذخیره شد'); } catch (e) { toast(e.message); } } }, { label: 'واریز', cls: 'primary', onClick: async w => { const amt = Math.round(+w.querySelector('#wa-amt').value); const note = w.querySelector('#wa-note').value.trim(); if (!(amt > 0)) { toast('مبلغ را وارد کنید'); return true; } try { const d = await adminApi('/api/admin/deposit', { id, amount: amt, note }); toast(d.message || 'واریز شد'); nav.render(); } catch (e) { toast(e.message); } } }] });
+  $('#wa-cap-default', md.wrap).onclick = () => { $('#wa-cap', md.wrap).value = DB.site.earnCap; };
+};
+const __adminDeleteUser = adminDeleteUser;
+adminDeleteUser = async function (id) {
+  if (!V4.online()) return __adminDeleteUser(id);
+  const u = userById(id); if (!u || id === ADMIN_ID || u.isAI) return;
+  if (!await confirmDanger('حذف حساب', `حساب ${esc(u.name)} و تمام پیام‌هایش حذف می‌شود.`, 'ادامه', `حساب ${esc(u.name)} برای همیشه حذف می‌شود و کاربر دیگر نمی‌تواند وارد شود. مطمئن هستید؟`)) return;
+  try { await adminApi('/api/admin/delete-user', { id }); toast('حساب حذف شد'); nav.render(); renderChatList(); renderDrawer(); } catch (e) { toast(e.message); }
+};
+const __deleteChat = deleteChat;
+deleteChat = async function (c, fromAdmin) {
+  if (!V4.online()) return __deleteChat(c, fromAdmin);
+  if (isSystemChat(c)) { toast('گفتگوهای رسمی سازمان ملل قابل حذف نیستند'); return; }
+  if (c.attacked && c.attacked.type === 'full' && Date.now() - c.attacked.at < 15 * DAY && CUR !== ADMIN_ID) { toast('این گروه فتح شده است؛ تا 15 روز جز مدیریت سایت هیچ‌کس نمی‌تواند آن را حذف کند'); return; }
+  if (!fromAdmin && !await confirmDanger(`حذف ${c.type === 'group' ? 'گروه' : 'کانال'}`, `«${esc(c.title)}» برای همهٔ اعضا حذف می‌شود و قابل بازگشت نیست.`, 'ادامه', `حذف «${esc(c.title)}» برای همیشه انجام می‌شود و هیچ‌کس نمی‌تواند آن را بازگرداند. مطمئن هستید؟`)) return;
+  if (fromAdmin) { if (!await confirmDanger('حذف گفتگو توسط مدیریت', `«${esc(c.title)}» برای همه حذف می‌شود.`, 'ادامه', 'این عمل قابل بازگشت نیست. مطمئن هستید؟')) return; try { await adminApi('/api/admin/chat', { id: c.id, action: 'delete' }); toast('حذف شد'); nav.pop(); renderChatList(); } catch (e) { toast(e.message); } return; }
+  mutate(db => { db.chats = db.chats.filter(x => x.id !== c.id); db.messages = db.messages.filter(m => m.chatId !== c.id); db.attacks = (db.attacks || []).filter(a => a.chatId !== c.id); });
+  toast('حذف شد'); nav.reset([]);
+};
+const __changePassword = changePassword;
+changePassword = async function () {
+  const curPass = await promptDialog('تغییر رمز عبور', 'رمز فعلی را وارد کنید:', { placeholder: 'رمز فعلی', okLabel: 'مرحلهٔ بعد' });
+  if (curPass === null) return;
+  const p1 = await promptDialog('رمز جدید', 'رمز جدید (حداقل 4 عدد) را وارد کنید:', { okLabel: 'ذخیره' });
+  if (p1 === null) return;
+  const np = toEn(p1);
+  if (np.length < 4) { toast('رمز باید حداقل 4 عدد باشد'); return; }
+  const p2 = await promptDialog('تکرار رمز', 'رمز جدید را دوباره وارد کنید:', { okLabel: 'ذخیره' });
+  if (p2 === null) return;
+  if (toEn(p2) !== np) { toast('تکرار رمز مطابقت ندارد'); return; }
+  if (V4.online()) {
+    try { const d = await api('/api/password', { old: toEn(curPass), nw: np }); if (d.token) { SYNC.tokens[SYNC.curNum] = { token: d.token }; syncSave(); } toast('رمز عبور تغییر کرد ✓'); } catch (e) { toast(e.message); }
+    return;
+  }
+  return __changePassword();
+};
+
+/* ---------- صفحهٔ گفتگو: بارگذاری پیام‌های قدیمی‌تر ---------- */
+const __renderMsgs = renderMsgs;
+renderMsgs = function () {
+  __renderMsgs();
+  if (!V4.online()) return;
+  const el = $('#msgs'); if (!el) return;
+  const page = el.closest('.chat-page'); if (!page) return;
+  const cid = page.dataset.chat;
+  let pill = $('.load-older', page);
+  if (hasOlder(cid)) {
+    if (!pill) { pill = document.createElement('button'); pill.className = 'load-older'; pill.innerHTML = icon('refresh', 'sm') + ' پیام‌های قدیمی‌تر'; pill.onclick = () => { loadOlder(cid); }; page.insertBefore(pill, el); }
+  } else if (pill) pill.remove();
+  if (!el.dataset.olderHooked) {
+    el.dataset.olderHooked = '1';
+    // فقط وقتی کاربر واقعاً از پایین به بالا اسکرول کرده باشد؛ رویداد اسکرولِ لحظهٔ باز شدن، پیام قدیمی نمی‌خواهد
+    let armed = false;
+    el.addEventListener('scroll', () => {
+      if (el.scrollTop > 80) { armed = true; return; }
+      if (el.scrollTop < 60 && armed && hasOlder(cid) && !V4.loadingOlder[cid]) { armed = false; loadOlder(cid); }
+    }, { passive: true });
+  }
+};
+const __msgsHTML = msgsHTML;
+msgsHTML = function (c, q, commentsOf) {
+  const html = __msgsHTML(c, q, commentsOf);
+  return html;
+};
+
+/* ---------- رندر شمارنده‌ها با دادهٔ سرور ---------- */
+const __chatSubtitle = chatSubtitle;
+chatSubtitle = function (c) {
+  if (!V4.online() || c.type === 'private') return __chatSubtitle(c);
+  if (c.shieldUntil > Date.now()) return '🛡️ سپر فعال · ' + fmtTime(c.shieldUntil) + ' تا';
+  if (c.type === 'channel') return fa(memberCountOf(c)) + ' مشترک';
+  return fa(memberCountOf(c)) + ' عضو' + (c.onlineCount ? '، ' + fa(c.onlineCount) + ' آنلاین' : '');
+};
+
+/* ---------- منوی پیام: ترجمه و نشان @ ---------- */
+const __msgMenu = msgMenu;
+msgMenu = function (m, c, x, y) {
+  __msgMenu(m, c, x, y);
+  if (!V4.online()) return;
+  const menu = $('.ctx-menu'); if (!menu) return;
+  const sep = document.createElement('div'); sep.className = 'ctx-sep';
+  const b = document.createElement('button'); b.className = 'ctx-item'; b.innerHTML = icon('globe') + '<span>ترجمه به انگلیسی</span>';
+  b.onclick = e => { e.stopPropagation(); closeOverlay(); translateMsg(m); };
+  const foot = menu.lastElementChild;
+  menu.insertBefore(sep, foot); menu.insertBefore(b, foot);
+};
+
+/* ---------- پیام‌های رسانه‌ای (صوت/فایل) ---------- */
+function renderVoice(m) {
+  const v = m.voice || {};
+  const secs = Math.max(0, Math.round((v.dur || 0)));
+  return `<div class="voice" data-act="play-voice" data-id="${m.id}"><button class="vc-btn" aria-label="پخش">${icon('vol')}</button><div class="vc-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="vc-dur ltr">${pad2(Math.floor(secs / 60))}:${pad2(secs % 60)}</span></div>${v.text ? `<span class="text">${mdToHtml(v.text)}</span>` : ''}`;
+}
+function renderFile(m) {
+  const f = m.file || {};
+  const kb = Math.max(1, Math.round((f.size || 0) / 1024));
+  return `<div class="file-att" data-act="open-file" data-id="${m.id}">${icon('file')}<div class="fa-main"><b>${esc(f.name || 'فایل')}</b><span>${fa(kb)} KB</span></div>${icon('download', 'sm')}</div>`;
+}
+let voiceRecorder = null, voiceChunks = [], voiceTimer = null, voiceStart = 0;
+async function toggleVoiceRecorder() {
+  const btn = $('[data-act="send-voice"]');
+  if (voiceRecorder) { voiceRecorder.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { toast('ضبط صدا در این مرورگر ممکن نیست'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    voiceChunks = [];
+    const mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(x => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x)) || '';
+    voiceRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
+    voiceRecorder.ondataavailable = e => { if (e.data && e.data.size) voiceChunks.push(e.data); };
+    voiceRecorder.onstop = async () => {
+      clearInterval(voiceTimer); voiceTimer = null;
+      stream.getTracks().forEach(t => t.stop());
+      const rec = voiceRecorder; voiceRecorder = null;
+      if (btn) { btn.classList.remove('rec'); btn.innerHTML = icon('vol', 'sm'); }
+      const dur = Math.round((Date.now() - voiceStart) / 1000);
+      if (!voiceCancel && dur >= 1 && voiceChunks.length) {
+        const blob = new Blob(voiceChunks, { type: rec.mimeType || 'audio/webm' });
+        if (blob.size > 1_100_000) toast('پیام صوتی بزرگ‌تر از حد مجاز است (حداکثر 1 مگابایت)');
+        else {
+          const dataUrl = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(blob); });
+          doSend({ voice: { data: dataUrl, dur } });
+        }
+      }
+      voiceCancel = false;
+    };
+    voiceCancel = false; voiceStart = Date.now();
+    voiceRecorder.start(250);
+    if (btn) { btn.classList.add('rec'); btn.innerHTML = icon('stop', 'sm'); }
+    toast('در حال ضبط… دوباره بزنید تا بفرستد');
+    voiceTimer = setInterval(() => { if (Date.now() - voiceStart > 120000 && voiceRecorder) voiceRecorder.stop(); }, 1000);
+  } catch (e) { toast('دسترسی به میکروفون ممکن نشد'); voiceRecorder = null; }
+}
+let voiceCancel = false;
+function cancelVoice() { if (voiceRecorder) { voiceCancel = true; voiceRecorder.stop(); } }
+let voiceAudio = null, voicePlayingEl = null;
+function playVoice(m) {
+  const v = m && m.voice; if (!v || !v.data) return;
+  if (voiceAudio) { voiceAudio.pause(); voiceAudio = null; if (voicePlayingEl) { voicePlayingEl.classList.remove('playing'); if (voicePlayingEl.dataset.id === m.id) { voicePlayingEl = null; return; } } }
+  try { voiceAudio = new Audio(v.data); } catch (e) { return; }
+  const el = document.querySelector(`.voice[data-id="${m.id}"]`); if (el) { el.classList.add('playing'); voicePlayingEl = el; }
+  voiceAudio.onended = () => { if (voicePlayingEl) voicePlayingEl.classList.remove('playing'); voicePlayingEl = null; voiceAudio = null; };
+  voiceAudio.play().catch(() => { });
+}
+function openFile(m) {
+  const f = m && m.file; if (!f || !f.data) return;
+  const a = document.createElement('a'); a.href = f.data; a.download = f.name || 'file'; a.click();
+}
+function pickFile() {
+  return new Promise(res => {
+    const inp = document.createElement('input'); inp.type = 'file';
+    inp.onchange = () => {
+      const file = inp.files && inp.files[0]; if (!file) return res(null);
+      if (file.size > 1_100_000) { toast('فایل بزرگ‌تر از حد مجاز است (حداکثر 1 مگابایت)'); return res(null); }
+      const okTypes = ['application/pdf', 'application/zip', 'application/json', 'application/xml', 'text/plain', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/octet-stream'];
+      if (!okTypes.includes(file.type)) { toast('این نوع فایل مجاز نیست (PDF، ZIP، Word، Excel، متن)'); return res(null); }
+      const r = new FileReader(); r.onload = () => res({ name: file.name, size: file.size, data: r.result }); r.readAsDataURL(file);
+    };
+    inp.click();
+  });
+}
+
+/* ---------- بازسازی کادر پیام وقتی وضعیت آن عوض می‌شود (سکوت/مسدودی/قفل/حریم خصوصی) ---------- */
+let __lastComposer = null;
+function composerSig(c) {
+  const me = userById(CUR), member = c.members.includes(CUR), o = c.type === 'private' ? userById(c.members.find(x => x !== CUR)) : null;
+  return j([member, canPost(c, CUR), !!isMuted(c, CUR), !!c.locked, c.type === 'channel', !!o && isOfficial(o), !!o && (blockedList(me) || []).includes(o.id),
+    !!o && !o.isAI && !privacyAllows(o, 'msg', CUR), !isAdminUser(me) && (me.restrict.msg || 0) > Date.now(), !!o && o.isAI]);
+}
+const __renderOpenChatV4 = renderOpenChat;
+renderOpenChat = function () {
+  const page = $('.chat-page');
+  if (page && V4.online()) {
+    const c = chatById(page.dataset.chat);
+    if (c) {
+      const sig = composerSig(c), prev = __lastComposer;
+      __lastComposer = { id: c.id, sig };
+      if (prev && prev.id === c.id && prev.sig !== sig) {
+        // وضعیت کادر پیام (مثلاً سکوت شدن) تغییر کرده؛ صفحه با حفظ پیش‌نویس، ریپلای و محل اسکرول بازسازی می‌شود
+        const draft = ($('#composer-input') || {}).value || '', rp = replyTo, st = $('#msgs') ? $('#msgs').scrollTop : 0;
+        nav.render();
+        const i = $('#composer-input'); if (i && draft) { i.value = draft; i.dispatchEvent(new Event('input')); }
+        if (rp) showReplyPreview();
+        const mm = $('#msgs'); if (mm) mm.scrollTop = st;
+        return;
+      }
+    }
+  }
+  return __renderOpenChatV4();
+};
 'use strict';
 /* ================= شروع برنامه ================= */
 (async function boot() {
@@ -4115,7 +4881,6 @@ window.jcBack = () => {
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   mq.addEventListener && mq.addEventListener('change', () => { if (getSettings(userById(CUR)).theme === 'auto') applyAppearance(); });
 })();
-
 </script>
 </body>
 </html>
