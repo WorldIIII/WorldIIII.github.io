@@ -4333,7 +4333,13 @@ function applyApply(apply) {
   if (!apply) return;
   (apply.messages || []).forEach(m => { if (m._local) return; const i = DB.messages.findIndex(x => x.id === m.id); if (i >= 0) DB.messages[i] = m; else DB.messages.push(m); if (SYNC.mirror) SYNC.mirror.msgs[m.id] = j(m); });
   (apply.chats || []).forEach(c => { const i = DB.chats.findIndex(x => x.id === c.id); if (i >= 0) DB.chats[i] = c; else DB.chats.push(c); if (SYNC.mirror) SYNC.mirror.chats[c.id] = j(c); });
-  (apply.users || []).forEach(u => { const i = DB.users.findIndex(x => x.id === u.id); if (i >= 0) DB.users[i] = u; else DB.users.push(u); if (SYNC.mirror) SYNC.mirror.users[u.id] = j(u); });
+  (apply.users || []).forEach(u => {
+    const i = DB.users.findIndex(x => x.id === u.id);
+    const sent = SYNC.inflight && SYNC.inflight['user:' + u.id];
+    // اگر خودِ کاربر حین ارسالِ در جریان تغییر کرده باشد، نسخهٔ محلی تازه‌تر است: نسخهٔ سرور فقط در آینه می‌نشیند تا تغییر محلی دوباره ارسال شود
+    if (u.id === CUR && i >= 0 && sent !== undefined && sent !== null && sent !== j(DB.users[i])) { if (SYNC.mirror) SYNC.mirror.users[u.id] = j(u); return; }
+    if (i >= 0) DB.users[i] = u; else DB.users.push(u); if (SYNC.mirror) SYNC.mirror.users[u.id] = j(u);
+  });
   if (apply.wallet && CUR) { const me = userById(CUR); if (me) me.wallet = apply.wallet; }
 }
 function handleRejected(list) {
@@ -4363,7 +4369,8 @@ function markSynced(pl, maps, snapshot) {
   const m = SYNC.mirror; if (!m) return;
   const id2 = id => maps[id] || id;
   const same = (kind, id) => { const cur = kind === 'user' ? userById(id) : kind === 'chat' ? chatById(id2(id)) : msgById(id2(id)); return !!cur && j(cur) === snapshot[kind + ':' + id2(id)]; };
-  (pl.users || []).forEach(u => { if (m.users[u.id] !== undefined || userById(u.id)) { const cur = userById(u.id); if (cur) m.users[u.id] = j(cur); } });
+  // کاربر: فقط اگر حین ارسال تغییر نکرده باشد «همگام‌شده» حساب می‌شود؛ وگرنه تغییر جدید (مثلاً تنظیماتی که وسط ارسال عوض شد) دوباره فرستاده می‌شود
+  (pl.users || []).forEach(u => { if (same('user', u.id)) { m.users[u.id] = j(userById(u.id)); } });
   (pl.chats || []).forEach(c => { if (same('chat', c.id)) { m.chats[id2(c.id)] = j(chatById(id2(c.id))); } });
   (pl.newMsgs || []).concat(pl.chgMsgs || []).forEach(m2 => { if (same('msg', m2.id)) m.msgs[id2(m2.id)] = j(msgById(id2(m2.id))); });
   (pl.delMsgs || []).forEach(id => { if (!msgById(id2(id))) delete m.msgs[id2(id)]; });
@@ -4383,6 +4390,7 @@ async function runSync() {
     const payload = diffPayload();
     if (payload) {
       const snapshot = {};
+      SYNC.inflight = snapshot;
       (payload.users || []).forEach(u => { snapshot['user:' + u.id] = j(u); });
       (payload.chats || []).forEach(c => { snapshot['chat:' + c.id] = j(c); });
       (payload.newMsgs || []).concat(payload.chgMsgs || []).forEach(mm => { snapshot['msg:' + mm.id] = j(mm); });
@@ -4400,6 +4408,7 @@ async function runSync() {
     else if (e.status === 403) { toast(e.message || 'اجازهٔ این کار را ندارید'); await reloadAll(); }
     else { SYNC.online = false; if (!SYNC.netToast) { SYNC.netToast = true; toast('ارتباط با سرور برقرار نشد؛ تا وصل‌شدن تلاش می‌شود'); } }
   } finally {
+    SYNC.inflight = null;
     SYNC.pumping = false;
     // تغییراتی که حین ارسال انجام شدند دوباره بررسی و ارسال شوند
     if (SYNC.on && CUR && SYNC.mirror && diffPayload()) scheduleSync();
