@@ -693,6 +693,64 @@ mark{background:rgba(245,200,60,.55);color:inherit;border-radius:2px;padding:0 2
 /* گالری: خانه‌های خارج از دید رندر نمی‌شوند */
 .gallery .g-item{content-visibility:auto;contain-intrinsic-size:0 110px}
 .gallery img{image-rendering:auto}
+
+/* ================= نسخهٔ ۴.۱ — تم‌های کامل، فونت‌ها، پریمیوم ================= */
+/* پنج تم کامل؛ رنگ‌ها الگوبرداری‌شده از پالت‌های پیام‌رسان سروش‌پلاس (فایل‌های asptheme: روز، آرکتیک، حباب آبی، سرمه‌ای، شب) */
+html[data-theme-full="sday"]{--bg:#ffffff;--bg2:#f4f5f7;--bg3:#e9eaec;--border:#e6e6e6;--text:#333333;--text2:#707579;--text3:#9a9fa5;--accent:#298acf;--accent2:#1f8dd6;--on-accent:#ffffff;--accent-soft:#e6f2fc;--bubble-in:#f0f0f0;--bubble-out:#2d7ed5;--bubble-out-text:#ffffff;--bubble-time-out:#c7e6ff;--chat-bg:#f7f8fa;--pattern:%23d9dde2;--menu-bg:#ffffff;--modal-bg:#ffffff;--row-hover:#f4f5f7;--row-active:#e9f1f9;--drawer-bg:#ffffff;--auth-bg1:#2d7ed5;--auth-bg2:#5cb6e0}
+html[data-theme-full="sarctic"]{--bg:#ffffff;--bg2:#f3f6fb;--bg3:#e6edf6;--border:#dde6f0;--text:#333333;--text2:#6b7a8c;--text3:#9aa7b6;--accent:#2fa2f7;--accent2:#2187ef;--on-accent:#ffffff;--accent-soft:#e5f4ff;--bubble-in:#ffffff;--bubble-out:#3490eb;--bubble-out-text:#ffffff;--bubble-time-out:#d6eaff;--chat-bg:#d8e4f3;--pattern:%23b4c7e0;--menu-bg:#ffffff;--modal-bg:#ffffff;--row-hover:#f3f6fb;--row-active:#e5f0fb;--drawer-bg:#ffffff;--auth-bg1:#3490eb;--auth-bg2:#5cb6e0;--bubble-shadow:0 1px 2px rgba(29,55,83,.28)}
+html[data-theme-full="sblue"]{--bg:#ffffff;--bg2:#f3f7fb;--bg3:#e7eef6;--border:#dfe8f1;--text:#333333;--text2:#6f7f8d;--text3:#9aa7b3;--accent:#2294d9;--accent2:#077fc8;--on-accent:#ffffff;--accent-soft:#e6f2fc;--bubble-in:#ffffff;--bubble-out:#e6f2fc;--bubble-out-text:#333333;--bubble-time-out:#8caabd;--chat-bg:#5390d1;--pattern:%234a82c2;--menu-bg:#ffffff;--modal-bg:#ffffff;--row-hover:#f3f7fb;--row-active:#e4effa;--drawer-bg:#ffffff;--auth-bg1:#229af0;--auth-bg2:#5390d1;--bubble-shadow:0 1px 2px rgba(20,50,90,.18)}
+html[data-theme][data-theme-full="sdarkblue"]{--bg:#222326;--bg2:#2a2b2f;--bg3:#303136;--border:#303136;--text:#fafafa;--text2:#9a9dab;--text3:#7d8b99;--accent:#4c8eff;--accent2:#0ea3f2;--on-accent:#ffffff;--accent-soft:#1e2a3d;--danger:#ff6b6b;--green:#4cd263;--warn:#ffc069;--bubble-in:#303136;--bubble-out:#4f94f3;--bubble-out-text:#fafafa;--bubble-time-out:#bbd5fa;--bubble-shadow:none;--chat-bg:#131315;--pattern:%23303136;--shadow:0 4px 24px rgba(0,0,0,.5);--shadow-sm:0 2px 10px rgba(0,0,0,.45);--menu-bg:#2a2b2f;--modal-bg:#2a2b2f;--row-hover:#2a2b2f;--row-active:#33353a;--drawer-bg:#1b1c1f;--auth-bg1:#4f94f3;--auth-bg2:#0ea3f2}
+html[data-theme][data-theme-full="snight"]{--bg:#181819;--bg2:#232326;--bg3:#2c2c2e;--border:#2c2c2e;--text:#f6f6f6;--text2:#a0a0a0;--text3:#747474;--accent:#43b7ff;--accent2:#5cc1ff;--on-accent:#0b1414;--accent-soft:#1d3245;--danger:#ff6b6b;--green:#4cd263;--warn:#ffc069;--bubble-in:#1f2123;--bubble-out:#366caf;--bubble-out-text:#fafafa;--bubble-time-out:#94d3f6;--bubble-shadow:none;--chat-bg:#0f0f10;--pattern:%232f2f31;--shadow:0 4px 24px rgba(0,0,0,.55);--shadow-sm:0 2px 10px rgba(0,0,0,.5);--menu-bg:#232326;--modal-bg:#232326;--row-hover:#232326;--row-active:#2c2c2e;--drawer-bg:#181819;--auth-bg1:#366caf;--auth-bg2:#43b7ff}
+/* رنگ متن حباب‌های خروجی از متغیر تم */
+.msg-row.out .bubble{color:var(--bubble-out-text,var(--text))}
+.msg-row.out .bubble .meta{color:var(--bubble-time-out,var(--text2))}
+/* تم‌هایی که حباب خروجی یک‌رنگ (آبی) است: اجزای درون حباب همرنگ متن می‌شوند تا خوانا بمانند */
+html[data-bubble-solid="1"] .msg-row.out .bubble .meta .status.read,
+html[data-bubble-solid="1"] .msg-row.out .bubble a{color:inherit}
+html[data-bubble-solid="1"] .msg-row.out .bubble a{text-decoration:underline}
+html[data-bubble-solid="1"] .msg-row.out .bubble .reply{background:rgba(255,255,255,.18);border-inline-start-color:rgba(255,255,255,.75)}
+html[data-bubble-solid="1"] .msg-row.out .bubble .reply b,
+html[data-bubble-solid="1"] .msg-row.out .bubble .reply span{color:inherit;opacity:.92}
+html[data-bubble-solid="1"] .msg-row.out .bubble code,
+html[data-bubble-solid="1"] .msg-row.out .bubble .md-pre{background:rgba(255,255,255,.2);color:inherit}
+html[data-bubble-solid="1"] .msg-row.out .bubble.deleted .text{color:inherit;opacity:.75}
+/* کارت‌های انتخاب تم کامل */
+.opt-grid.themes-full{grid-template-columns:repeat(2,minmax(0,1fr))}
+.theme-prev{display:block;width:100%;height:74px;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--border);margin-bottom:6px;background:var(--tp-wall)}
+.theme-prev i{position:absolute;display:block;border-radius:8px;height:18px}
+.theme-prev .tp-in{right:7px;top:34px;width:46%;background:var(--tp-in)}
+.theme-prev .tp-out{left:7px;top:13px;width:40%;background:var(--tp-out)}
+.theme-prev .tp-out.tone{height:10px;top:17px;opacity:.85}
+.theme-prev .tp-bar{left:0;right:0;top:0;height:8px;background:var(--tp-bar);border-radius:0}
+.theme-prev .tp-dot{left:10px;top:42px;width:34%;height:10px;background:var(--tp-out);opacity:.75;border-radius:6px}
+.opt-card.theme-full{padding:8px 6px 9px}
+.opt-card.theme-full .theme-prev{box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* انتخاب فونت */
+.opt-card.font-card .f-prev{display:block;font-size:17px;font-weight:700;margin-bottom:4px;line-height:1.4}
+html[data-font="vazirmatn"] body,html[data-font="vazirmatn"] .font-prev,html[data-font="vazirmatn"] input,html[data-font="vazirmatn"] textarea,html[data-font="vazirmatn"] button{font-family:"Vazirmatn","Vazir","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
+html[data-font="sahel"] body,html[data-font="sahel"] input,html[data-font="sahel"] textarea,html[data-font="sahel"] button{font-family:"Sahel","Vazirmatn","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
+html[data-font="estedad"] body,html[data-font="estedad"] input,html[data-font="estedad"] textarea,html[data-font="estedad"] button{font-family:"Estedad","Vazirmatn","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
+.font-prev[data-f="vazirmatn"]{font-family:"Vazirmatn","Vazir",Tahoma,sans-serif}
+.font-prev[data-f="sahel"]{font-family:"Sahel","Vazirmatn",Tahoma,sans-serif}
+.font-prev[data-f="estedad"]{font-family:"Estedad","Vazirmatn",Tahoma,sans-serif}
+/* پریمیوم */
+.badge-inline.premium{background:linear-gradient(135deg,#ffe9a8,#ffc76b);color:#5a3b00;display:inline-flex;align-items:center;gap:3px}
+.p-mini{display:inline-flex;align-items:center;font-size:12px;margin-inline-start:3px;vertical-align:middle;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.premium-card{position:relative;overflow:hidden}
+.premium-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,200,80,.16),rgba(255,255,255,0) 55%);pointer-events:none}
+.premium-card .pc-head{display:flex;align-items:center;gap:12px;position:relative}
+.premium-card .pc-emoji{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ffd25e,#ff9d2e);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none;box-shadow:0 4px 12px rgba(255,160,40,.35)}
+.premium-card .pc-title{font-weight:800;font-size:16px}
+.premium-card .pc-sub{font-size:13px;color:var(--text2)}
+.premium-card ul{margin:10px 0 0;padding-inline-start:18px;font-size:13.5px;line-height:1.9;color:var(--text)}
+.premium-card .pc-cta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;position:relative}
+.premium-card .pc-price{font-weight:800;font-size:17px}
+.premium-card .pc-price small{font-size:12px;font-weight:600;color:var(--text2)}
+.status-pill.prem{background:#fff3cf;color:#7a4b00;border-color:#ffd57a}
+.btn.gold{background:linear-gradient(135deg,#ffb01f,#ff8a00);color:#2b1600;border:0;font-weight:800}
+.btn.gold:active{transform:scale(.98)}
+.wallet-hero.is-prem{background:linear-gradient(135deg,#b8860b,#e0a800 55%,#f4c542)}
+.opt-card.dim{opacity:.55}
 </style>
 </head>
 <body>
@@ -842,7 +900,7 @@ const ADMIN_ID = '25802580', OFFICIAL_ID = '400000', UN_CHANNEL = 'c_un_channel'
 // فقط هش رمز و جملهٔ امنیتی مدیر در کد هست؛ متن آن‌ها در هیچ جایی ذخیره نمی‌شود
 const ADMIN_PASS_HASH = '4e41bca0588b255df5d1e3bcd2abe4e10933fbaec9f604bb6365f21107b422d8';
 const ADMIN_PHRASE_HASH = '3c21f8bf6487cc3483f7665ca6f59917f0a2e7c078d31eb8eb33f0b24367f227';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '4.1.0';
 let DB = null;
 let CUR = null;          // شناسه کاربر فعال در این تب
 let knownMsgIds = new Set();
@@ -867,7 +925,7 @@ function mutateImpl(fn) {
   return r;
 }
 function defaultSettings() {
-  return { theme: 'light', bg: 'dots', fontSize: 'medium', anim: true, notifPrivate: true, notifGroup: true, notifChannel: true, notifOfficial: true, notifPreview: true, sound: true, vibrate: false, readReceipts: true, lastSeen: true, powerSave: false, palette: 'ocean', bgImage: null };
+  return { theme: 'light', bg: 'dots', fontSize: 'medium', anim: true, notifPrivate: true, notifGroup: true, notifChannel: true, notifOfficial: true, notifPreview: true, sound: true, vibrate: false, readReceipts: true, lastSeen: true, powerSave: false, palette: 'ocean', bgImage: null, font: '' };
 }
 function getSettings(u) { return Object.assign(defaultSettings(), (u && u.settings) || {}); }
 const isAdminUser = u => !!u && u.id === ADMIN_ID;
@@ -1290,7 +1348,7 @@ function aiUser() { return { id: AI_ID, num: '', name: 'دستیار هوشمن�
 function migrate(db) {
   db.users = db.users || []; db.chats = db.chats || []; db.messages = db.messages || [];
   db.uc = db.uc || {}; db.reports = db.reports || []; db.typing = db.typing || {};
-  db.site = Object.assign({ welcome: DEFAULT_WELCOME, adminPhraseHash: ADMIN_PHRASE_HASH, earnCap: 4, aiPerMin: 3, aiPerDay: 90 }, db.site || {});
+  db.site = Object.assign({ welcome: DEFAULT_WELCOME, adminPhraseHash: ADMIN_PHRASE_HASH, earnCap: 4, aiPerMin: 3, aiPerDay: 90, premiumPrice: 50000 }, db.site || {});
   db.attacks = db.attacks || []; db.folders = db.folders || {}; db.devices = db.devices || {};
   if (!db.users.find(u => u.id === AI_ID)) db.users.push(aiUser());
   db.users.forEach(u => shapeUser(u));
@@ -1390,19 +1448,25 @@ function tryEarn(chatId) {
   const cap = earnCapOf(u, db);
   const recent = db.messages.filter(m => m.senderId === CUR && m.earned && m.date > now - 10000).length;
   if (recent >= cap) return;
-  mutate(d => { const x = d.users.find(y => y.id === CUR); if (!x) return false; const cap2 = earnCapOf(x, d); const r = d.messages.filter(m => m.senderId === CUR && m.earned && m.date > now - 10000).length; if (r >= cap2) return false; const last = d.messages.filter(m => m.senderId === CUR && m.chatId === chatId && !m.svc).pop(); if (last) last.earned = true; credit(d, CUR, 1, 'earn', 'ارسال پیام در گروه'); });
+  mutate(d => { const x = d.users.find(y => y.id === CUR); if (!x) return false; const cap2 = earnCapOf(x, d); const r = d.messages.filter(m => m.senderId === CUR && m.earned && m.date > now - 10000).length; if (r >= cap2) return false; const last = d.messages.filter(m => m.senderId === CUR && m.chatId === chatId && !m.svc).pop(); if (last) last.earned = true; credit(d, CUR, isPremium(x) ? 2 : 1, 'earn', 'ارسال پیام در گروه' + (isPremium(x) ? ' (پریمیوم ×2)' : '')); });
   renderDrawerAccounts(); renderDrawerWallet();
 }
 function rankOf(u) { let r = null; for (const x of RANKS) if ((u.fullWins || 0) >= x[0]) r = x; return r; }
 function rankBadgeHTML(u, extra) { const r = u && !u.isAI && rankOf(u); return r ? `<span class="rank-badge ${extra || ''}" title="${fa(r[0])} حملهٔ کامل موفق">${r[1]}</span>` : ''; }
 function shameBadgeHTML(u) { return u && u.shameUntil > Date.now() ? '<span class="shame-badge">شکست خورده</span>' : ''; }
+/* ---------- پریمیوم (خرید با کیف پول؛ مدیر سایت همیشه پریمیوم) ---------- */
+function isPremium(u) { return !!u && (u.id === ADMIN_ID || (u.premiumUntil || 0) > Date.now()); }
+function premiumUntilText(u) { return isPremium(u) ? (u.id === ADMIN_ID ? 'همیشه (مدیر سایت)' : 'تا ' + fmtDay(u.premiumUntil)) : ''; }
+function premiumBadgeHTML(u, compact) { if (!isPremium(u)) return ''; return compact ? '<span class="p-mini" title="پریمیوم">💎</span>' : '<span class="badge-inline premium">💎 پریمیوم</span>'; }
+/* ظرفیت ساخت گفتگو: ظرفیت خریداری‌شده + یک مورد اضافه برای پریمیوم */
+function slotCap(u, type) { const base = +((u.slots || {})[type === 'group' ? 'groups' : 'channels'] || 2); return base + (isPremium(u) && u.id !== ADMIN_ID ? 1 : 0); }
 function nameHTML(u, chat) {
   if (!u) return 'کاربر حذف‌شده';
   const t = chat ? chatTitle(chat, u.id) : null;
-  return `<span class="uname">${esc(u.name)}</span>${emblemHTML(u, null)}${t ? ` <span class="utitle" style="color:${t.color || 'var(--accent)'}">«${esc(t.text)}»</span>` : ''}${rankBadgeHTML(u)}${shameBadgeHTML(u)}`;
+  return `<span class="uname">${esc(u.name)}</span>${emblemHTML(u, null)}${premiumBadgeHTML(u, true)}${t ? ` <span class="utitle" style="color:${t.color || 'var(--accent)'}">«${esc(t.text)}»</span>` : ''}${rankBadgeHTML(u)}${shameBadgeHTML(u)}`;
 }
 function ownedCount(type) { return DB.chats.filter(c => c.type === type && c.owner === CUR).length; }
-function canCreate(type) { if (isAdminUser(userById(CUR))) return true; if ((userById(CUR).restrict.create || 0) > Date.now()) return false; return ownedCount(type) < (userById(CUR).slots[type === 'group' ? 'groups' : 'channels'] || 2); }
+function canCreate(type) { if (isAdminUser(userById(CUR))) return true; if ((userById(CUR).restrict.create || 0) > Date.now()) return false; return ownedCount(type) < slotCap(userById(CUR), type); }
 function nextSlotPrice(type) { const s = userById(CUR).slots[type === 'group' ? 'groups' : 'channels']; return SLOT_PRICES[s + 1] === undefined ? null : { next: s + 1, price: SLOT_PRICES[s + 1] }; }
 
 /* ---------- مارک‌داون ---------- */
@@ -1749,8 +1813,9 @@ function aiLimit(u) {
   const now = Date.now();
   u.aiStamps = (u.aiStamps || []).filter(t => t > now - DAY);
   const lastMin = u.aiStamps.filter(t => t > now - MINUTE).length;
-  if (lastMin >= DB.site.aiPerMin) return 'سقف ' + fa(DB.site.aiPerMin) + ' پیام در دقیقه پر شده است؛ کمی صبر کنید';
-  if (u.aiStamps.length >= DB.site.aiPerDay) return 'سقف پیام امروز (' + fa(DB.site.aiPerDay) + ' پیام) پر شده است؛ فردا دوباره تلاش کنید';
+  const mult = isPremium(u) ? 2 : 1, pm = DB.site.aiPerMin * mult, pd = DB.site.aiPerDay * mult;
+  if (lastMin >= pm) return 'سقف ' + fa(pm) + ' پیام در دقیقه پر شده است؛ کمی صبر کنید';
+  if (u.aiStamps.length >= pd) return 'سقف پیام امروز (' + fa(pd) + ' پیام) پر شده است؛ فردا دوباره تلاش کنید';
   return '';
 }
 function aiRecord(u) { const now = Date.now(); u.aiStamps = (u.aiStamps || []).filter(t => t > now - DAY); u.aiStamps.push(now); }
@@ -1995,17 +2060,40 @@ function pageFolders() {
     <div class="card" style="margin-top:6px">${list.length ? list.map(f => `<div class="row"><span class="fdot" style="background:${f.color}"></span><div class="r-main"><span class="r-title">${esc(f.name)}</span><span class="r-sub">${fa(f.chats.filter(id => chatById(id)).length)} گفتگو</span></div><button class="ibtn" data-act="folder-edit" data-id="${f.id}">${icon('edit', 'sm')}</button><button class="ibtn danger" data-act="folder-del" data-id="${f.id}">${icon('trash', 'sm')}</button></div>`).join('') : '<div class="empty">' + icon('folder') + '<div>هنوز پوشه‌ای نساخته‌اید؛ تا 5 پوشه برای دسته‌بندی گفتگوها</div></div>'}</div>
     <div class="hint" style="padding:0 20px">برای افزودن گفتگو به پوشه، روی گفتگو نگه دارید (کلیک راست) و «پوشه‌ها» را بزنید.</div><div style="height:20px"></div></div></div>`;
 }
+/* ---------- پریمیوم: خرید با کیف پول ---------- */
+function premiumCardHTML(u) {
+  const prem = isPremium(u), price = +(DB.site.premiumPrice || 50000), admin = isAdminUser(u);
+  return `<div class="section-title">پریمیوم</div>
+    <div class="card premium-card">
+      <div class="pc-head"><div class="pc-emoji">💎</div><div style="min-width:0"><div class="pc-title">حساب پریمیوم ${prem ? '<span class="status-pill prem">فعال</span>' : ''}</div><div class="pc-sub">${admin ? 'مدیر سایت همیشه پریمیوم است' : prem ? 'فعال تا ' + fmtDay(u.premiumUntil) + ' — با خرید، 30 روز به مدت فعلی اضافه می‌شود' : '30 روزه — خرید با تومانِ کیف پول (بدون پول واقعی)'}</div></div></div>
+      <ul><li>نشان 💎 پریمیوم کنار نام شما در همه‌جا</li><li>سقف پیام دستیار دو برابر (${fa(DB.site.aiPerMin * 2)} در دقیقه، ${fa(DB.site.aiPerDay * 2)} در روز)</li><li>2 تومان به‌ازای هر پیام گروه به‌جای 1</li><li>یک گروه و یک کانال اضافه (ظرفیت ${fa(slotCap(u, 'group'))} گروه و ${fa(slotCap(u, 'channel'))} کانال)</li></ul>
+      ${admin ? '' : `<div class="pc-cta"><div class="pc-price">${fmtMoney(price)} <small>تومان / 30 روز</small></div><button class="btn gold" data-act="buy-premium" id="buy-premium-btn">${icon('spark', 'sm')} ${prem ? 'تمدید پریمیوم' : 'خرید پریمیوم'}</button></div><div class="hint" style="margin-top:8px" id="premium-hint">موجودی شما: ${fmtMoney(u.wallet.balance)} تومان${u.wallet.balance < price ? ' — برای خرید کافی نیست؛ با پیام‌گذاری در گروه‌ها یا واریز مدیریت بیشتر کنید' : ''}</div>`}
+    </div>`;
+}
+async function buyPremium() {
+  const u = userById(CUR), price = +(DB.site.premiumPrice || 50000);
+  if (window.JC_SYNC) {
+    try { await syncTyped('/api/buy', { kind: 'premium' }); nav.render(); renderDrawerWallet(); toast('پریمیوم فعال شد 💎'); } catch (e) { toast(e.message || 'خرید انجام نشد'); }
+    return;
+  }
+  if ((u.wallet.balance || 0) < price) { toast('موجودی کافی نیست؛ موجودی: ' + fmtMoney(u.wallet.balance) + ' تومان'); return; }
+  if (!await confirmDialog('خرید پریمیوم', `30 روز پریمیوم برای ${fmtMoney(price)} تومان از کیف پول شما کم می‌شود.`, 'خرید', true)) return;
+  mutate(db => { const x = db.users.find(y => y.id === CUR); if (!debit(db, CUR, price, 'premium', 'خرید پریمیوم 30 روزه')) return false; x.premiumUntil = Math.max(Date.now(), x.premiumUntil || 0) + 30 * DAY; notifyUser(db, CUR, 'wallet', '💎 **پریمیوم فعال شد** (30 روز).\nمزیت‌ها: نشان پریمیوم کنار نام، سقف پیام دستیار دو برابر، 2 تومان به‌ازای هر پیام گروه، یک گروه و یک کانال اضافه.\n− ' + fmtMoney(price) + ' تومان'); });
+  nav.render(); toast('پریمیوم فعال شد 💎');
+}
 function pageWallet() {
   const u = userById(CUR);
   const tx = (u.wallet.tx || []);
   const g = nextSlotPrice('group'), ch = nextSlotPrice('channel');
-  const txName = { earn: 'کسب از پیام گروه', reward: 'جایزهٔ نشان', attack: 'هزینهٔ حمله', slot: 'خرید ظرفیت', deposit: 'واریز مدیریت', spend: 'هزینه' };
+  const txName = { earn: 'کسب از پیام گروه', reward: 'جایزهٔ نشان', attack: 'هزینهٔ حمله', slot: 'خرید ظرفیت', deposit: 'واریز مدیریت', spend: 'هزینه', premium: 'خرید پریمیوم' };
+  const prem = isPremium(u), price = +(DB.site.premiumPrice || 50000);
   return `<div class="page"><div class="page-header">${backBtn()}<div class="htitle"><h3>کیف پول</h3></div></div><div class="scroll-page">
-    <div class="wallet-hero"><div class="wh-label">موجودی شما</div><div class="wh-balance">${fmtMoney(u.wallet.balance)} <small>تومان</small></div><div class="wh-sub">هر پیام در گروه: 1 تومان (سقف ${fa(earnCapOf(u))} تومان در 10 ثانیه)</div></div>
+    <div class="wallet-hero ${prem ? 'is-prem' : ''}"><div class="wh-label">موجودی شما</div><div class="wh-balance">${fmtMoney(u.wallet.balance)} <small>تومان</small></div><div class="wh-sub">هر پیام در گروه: ${fa(prem ? 2 : 1)} تومان${prem ? ' (پریمیوم ×2)' : ''} (سقف ${fa(earnCapOf(u) * (prem ? 2 : 1))} تومان در 10 ثانیه)</div></div>
+    ${premiumCardHTML(u)}
     <div class="section-title">افزایش ظرفیت</div>
     <div class="card">
-      <div class="row"><span class="ic-wrap">${icon('users')}</span><div class="r-main"><span class="r-title">گروه‌ها</span><span class="r-sub">${isAdminUser(u) ? 'مدیر سایت: نامحدود' : 'ساخته‌شده: ' + fa(ownedCount('group')) + ' از ' + fa(u.slots.groups) + (g ? ' · ظرفیت ' + fa(g.next) + ' = ' + fmtMoney(g.price) + ' تومان' : ' · حداکثر')}</span></div>${!isAdminUser(u) && g ? `<button class="btn sm" data-act="buy-slot" data-type="group">خرید</button>` : ''}</div>
-      <div class="row"><span class="ic-wrap">${icon('mega')}</span><div class="r-main"><span class="r-title">کانال‌ها</span><span class="r-sub">${isAdminUser(u) ? 'مدیر سایت: نامحدود' : 'ساخته‌شده: ' + fa(ownedCount('channel')) + ' از ' + fa(u.slots.channels) + (ch ? ' · ظرفیت ' + fa(ch.next) + ' = ' + fmtMoney(ch.price) + ' تومان' : ' · حداکثر')}</span></div>${!isAdminUser(u) && ch ? `<button class="btn sm" data-act="buy-slot" data-type="channel">خرید</button>` : ''}</div>
+      <div class="row"><span class="ic-wrap">${icon('users')}</span><div class="r-main"><span class="r-title">گروه‌ها</span><span class="r-sub">${isAdminUser(u) ? 'مدیر سایت: نامحدود' : 'ساخته‌شده: ' + fa(ownedCount('group')) + ' از ' + fa(slotCap(u, 'group')) + (g ? ' · ظرفیت ' + fa(g.next) + ' = ' + fmtMoney(g.price) + ' تومان' : ' · حداکثر')}</span></div>${!isAdminUser(u) && g ? `<button class="btn sm" data-act="buy-slot" data-type="group">خرید</button>` : ''}</div>
+      <div class="row"><span class="ic-wrap">${icon('mega')}</span><div class="r-main"><span class="r-title">کانال‌ها</span><span class="r-sub">${isAdminUser(u) ? 'مدیر سایت: نامحدود' : 'ساخته‌شده: ' + fa(ownedCount('channel')) + ' از ' + fa(slotCap(u, 'channel')) + (ch ? ' · ظرفیت ' + fa(ch.next) + ' = ' + fmtMoney(ch.price) + ' تومان' : ' · حداکثر')}</span></div>${!isAdminUser(u) && ch ? `<button class="btn sm" data-act="buy-slot" data-type="channel">خرید</button>` : ''}</div>
     </div>
     <div class="section-title">حمله‌ها</div>
     <div class="card">${ATTACK_ORDER.map(k => { const a = ATTACKS[k]; return `<div class="row" style="align-items:flex-start"><span class="ac-emoji-sm">${a.emoji}</span><div class="r-main"><span class="r-title">${a.name}</span><span class="r-sub">${fmtMoney(a.cost)} تومان · ${fa(a.minutes)} دقیقه · ${fa(a.words)} کلمه</span></div></div>`; }).join('')}</div>
@@ -2890,7 +2978,7 @@ function renderDrawer() {
       <button class="drawer-item" data-act="new-chat" data-type="group">${icon('users')}<span class="grow">گروه جدید</span></button>
       <button class="drawer-item" data-act="new-chat" data-type="channel">${icon('mega')}<span class="grow">کانال جدید</span></button>
       <div class="drawer-sep"></div>
-      <button class="drawer-item" data-act="open-ai">${icon('spark')}<span class="grow">دستیار هوشمند</span></button>
+      <button class="drawer-item" data-act="open-ai">${icon('spark')}<span class="grow">دستیار</span></button>
       <button class="drawer-item" data-act="open-wallet">${icon('wallet')}<span class="grow">کیف پول</span></button>
       <button class="drawer-item" data-act="open-folders">${icon('folder')}<span class="grow">پوشه‌ها</span></button>
       <div class="drawer-sep"></div>
@@ -3495,13 +3583,13 @@ function openAddMembers(c) {
 function pageNew(top) {
   const type = top.type || 'private';
   if (type === 'private') return `<div class="page"><div class="page-header">${backBtn()}<div class="htitle"><h3>پیام جدید</h3></div><button class="ibtn" data-act="join-link" title="پیوستن با لینک">${icon('link')}</button></div><div class="scroll-page">
-    <div class="card" style="margin-top:4px"><button class="row" data-act="open-ai">${icon('spark')}<div class="r-main"><span class="r-title">دستیار هوشمند</span><span class="r-sub">پاسخ سؤالات و راهنمای برنامه</span></div>${icon('chev', 'sm chev')}</button></div>
+    <div class="card" style="margin-top:4px"><button class="row" data-act="open-ai">${icon('spark')}<div class="r-main"><span class="r-title">دستیار</span><span class="r-sub">پاسخ سؤالات و راهنمای برنامه (هوش مصنوعی Agnes)</span></div>${icon('chev', 'sm chev')}</button></div>
     <div style="padding:0 12px 8px"><div class="search-wrap">${icon('hash', 'sm')}<input id="new-search" inputmode="numeric" placeholder="آیدی عددی کاربر" autocomplete="off"></div></div>
     <div class="card flat" id="new-list"></div><div style="height:20px"></div></div></div>`;
   const isGroup = type === 'group';
   const allowed = canCreate(type), nx = nextSlotPrice(type), me = userById(CUR);
   return `<div class="page"><div class="page-header">${backBtn()}<div class="htitle"><h3>${isGroup ? 'گروه جدید' : 'کانال جدید'}</h3></div><button class="btn sm" id="create-btn" style="margin-inline-end:8px" ${allowed ? '' : 'disabled'}>${isGroup ? 'ساخت گروه' : 'ساخت کانال'}</button></div><div class="scroll-page"><div class="form-page">
-    ${!isAdminUser(me) ? `<div class="card limit-card ${allowed ? '' : 'full'}"><div class="r-main"><b>${isGroup ? 'گروه' : 'کانال'}های شما: ${fa(ownedCount(type))} از ${fa(me.slots[isGroup ? 'groups' : 'channels'])}</b><span>${(me.restrict.create || 0) > Date.now() ? 'ساخت گفتگو برای شما توسط مدیریت محدود شده است' : nx ? `ظرفیت ${fa(nx.next)} = ${fmtMoney(nx.price)} تومان` : 'به حداکثر ظرفیت رسیده‌اید'}</span></div>${!allowed && nx ? `<button class="btn sm" data-act="open-wallet">خرید ظرفیت</button>` : ''}</div>` : ''}
+    ${!isAdminUser(me) ? `<div class="card limit-card ${allowed ? '' : 'full'}"><div class="r-main"><b>${isGroup ? 'گروه' : 'کانال'}های شما: ${fa(ownedCount(type))} از ${fa(slotCap(me, type))}</b><span>${(me.restrict.create || 0) > Date.now() ? 'ساخت گفتگو برای شما توسط مدیریت محدود شده است' : nx ? `ظرفیت ${fa(nx.next)} = ${fmtMoney(nx.price)} تومان` : 'به حداکثر ظرفیت رسیده‌اید'}</span></div>${!allowed && nx ? `<button class="btn sm" data-act="open-wallet">خرید ظرفیت</button>` : ''}</div>` : ''}
     <div class="photo-row"><div id="new-avatar">${avatarHTML({ name: '؟' })}</div><div class="photo-actions"><button class="btn ghost sm" data-act="new-photo">${icon('camera', 'sm')} عکس <span class="muted-text">(اختیاری)</span></button></div></div>
     <div class="field"><label>نام ${isGroup ? 'گروه' : 'کانال'} <span class="opt">(اجباری)</span></label><input class="input" id="new-title" maxlength="64" placeholder="${isGroup ? 'مثلاً دوستان محل' : 'مثلاً اخبار فناوری'}"><div class="field-err" id="new-title-err"></div></div>
     <div class="field"><label>توضیحات <span class="opt">(اختیاری)</span></label><textarea class="input" id="new-about" rows="2" maxlength="300" placeholder="چند کلمه دربارهٔ این ${isGroup ? 'گروه' : 'کانال'}"></textarea></div>
@@ -3575,8 +3663,12 @@ function pageSettings(sub) {
       ${toggleRow('vibrate', 'vibrate', 'لرزش', 'لرزش گوشی هنگام دریافت پیام (در گوشی)', s.vibrate)}
     </div></div></div>`;
   if (sub === 'appearance') return `<div class="page"><div class="page-header">${backBtn()}<div class="htitle"><h3>ظاهر و تم</h3></div></div><div class="scroll-page">
-    <div class="section-title">حالت روشن/تیره</div><div class="opt-grid">${[['light', 'روشن', 'light'], ['dark', 'تیره', 'dark'], ['auto', 'سیستم', 'auto']].map(([k, l, sw]) => `<button class="opt-card ${s.theme === k ? 'on' : ''}" data-set-opt="theme" data-val="${k}"><span class="swatch ${sw}"></span>${l}</button>`).join('')}</div>
-    <div class="section-title">پالت رنگی</div><div class="opt-grid themes">${PALETTES.map(p => `<button class="opt-card theme-card ${s.palette === p.key ? 'on' : ''}" data-set-opt="palette" data-val="${p.key}"><span class="theme-swatch"><i style="background:${p.a}"></i><i style="background:${p.b}"></i><i style="background:${p.c}"></i></span>${p.name}</button>`).join('')}</div>
+    <div class="section-title">تم‌های کامل</div><div class="opt-grid themes-full">${FULL_THEMES.map(t => `<button class="opt-card theme-full ${s.theme === t.key ? 'on' : ''}" data-set-opt="theme" data-val="${t.key}" title="${t.name}"><span class="theme-prev" style="--tp-wall:${t.wall};--tp-in:${t.in};--tp-out:${t.out};--tp-bar:${t.bar}"><i class="tp-bar"></i><i class="tp-out ${t.solid ? '' : 'tone'}"></i><i class="tp-in"></i><i class="tp-dot"></i></span>${t.name}${t.dark ? ' 🌙' : ''}</button>`).join('')}</div>
+    <div class="section-title">یا حالت روشن/تیره با پالت رنگی</div><div class="opt-grid">${[['light', 'روشن', 'light'], ['dark', 'تیره', 'dark'], ['auto', 'سیستم', 'auto']].map(([k, l, sw]) => `<button class="opt-card ${s.theme === k ? 'on' : ''}" data-set-opt="theme" data-val="${k}"><span class="swatch ${sw}"></span>${l}</button>`).join('')}</div>
+    ${fullThemeOf(s.theme) ? '<div class="hint" style="padding:0 16px 8px">یک تم کامل انتخاب شده است؛ رنگ‌ها را همان تعیین می‌کند. برای پالت رنگی، یکی از حالت‌های بالا را انتخاب کنید.</div>' : ''}
+    <div class="section-title">پالت رنگی</div><div class="opt-grid themes">${PALETTES.map(p => `<button class="opt-card theme-card ${s.palette === p.key ? 'on' : ''} ${fullThemeOf(s.theme) ? 'dim' : ''}" data-set-opt="palette" data-val="${p.key}"><span class="theme-swatch"><i style="background:${p.a}"></i><i style="background:${p.b}"></i><i style="background:${p.c}"></i></span>${p.name}</button>`).join('')}</div>
+    <div class="section-title">فونت برنامه</div><div class="opt-grid">${APP_FONTS.map(([k, l, fam]) => `<button class="opt-card font-card ${s.font === k ? 'on' : ''}" data-set-opt="font" data-val="${k}"><span class="f-prev" data-f="${k}">${l === 'پیش‌فرض گوشی' ? 'سلام 👋' : 'سلام، جهان چهارم'}</span>${l}</button>`).join('')}</div>
+    <div class="hint" style="padding:0 16px 8px">${fontBase() ? 'فونت‌ها متن‌باز هستند (وزیرمتن، ساحل، استعداد) و فقط در نسخهٔ آنلاین بارگیری می‌شوند.' : 'فونت‌های فارسی فقط در نسخهٔ آنلاین سایت در دسترس‌اند؛ در حالت آفلاین فونت گوشی استفاده می‌شود.'}</div>
     <div class="section-title">پس‌زمینهٔ گفتگو</div>
     <div class="card" style="margin-bottom:8px"><button class="row" data-act="bg-from-gallery">${icon('image')}<div class="r-main"><span class="r-title">انتخاب از گالری</span><span class="r-sub">عکس دلخواه شما به‌عنوان پس‌زمینهٔ گفتگوها</span></div>${icon('chev', 'sm chev')}</button>${s.bgImage ? `<button class="row" data-act="bg-remove">${icon('trash')}<div class="r-main"><span class="r-title">حذف تصویر پس‌زمینه</span></div></button>` : ''}</div>
     <div class="opt-grid">${[['dots', 'نقطه‌ای'], ['grid', 'شبکه‌ای'], ['waves', 'موجی'], ['plain', 'ساده']].map(([k, l]) => `<button class="opt-card ${s.bg === k && !s.bgImage ? 'on' : ''}" data-set-opt="bg" data-val="${k}"><span class="swatch ${k}"></span>${l}</button>`).join('')}</div>
@@ -3653,6 +3745,7 @@ function pageProfile(me) {
     <div class="field"><label>نام</label><input class="input" id="profile-name" maxlength="40" value="${esc(me.name)}"><div class="field-err" id="profile-name-err"></div></div>
     <div class="field"><label>بیوگرافی <span class="opt">(اختیاری)</span></label><textarea class="input" id="profile-bio" rows="3" maxlength="120" placeholder="چند کلمه دربارهٔ خودتان">${esc(me.bio || '')}</textarea></div>
     <div class="field"><label>شناسهٔ عددی</label><div class="input ltr" style="display:flex;align-items:center;gap:8px;color:var(--text2)"><span style="flex:1;text-align:left">${esc(me.id)}</span><button class="ibtn" data-act="copy-id" data-id="${me.id}" title="کپی">${icon('copy', 'sm')}</button></div><div class="hint">شناسهٔ عددی قابل تغییر نیست</div></div>
+    <div class="card"><button class="row" data-act="open-wallet">${icon('crown')}<div class="r-main"><span class="r-title">پریمیوم</span><span class="r-sub">${isPremium(me) ? 'فعال — ' + premiumUntilText(me) : 'غیرفعال — خرید با کیف پول (30 روز)'}</span></div>${premiumBadgeHTML(me)}${icon('chev', 'sm chev')}</button></div>
     <div class="card"><button class="row" data-act="change-pass">${icon('key')}<div class="r-main"><span class="r-title">تغییر رمز عبور</span></div>${icon('chev', 'sm chev')}</button></div>
   </div></div></div>`;
 }
@@ -3676,7 +3769,7 @@ async function changePassword() {
   if (p2 === null) return;
   if (toEn(p2) !== np) { toast('تکرار رمز مطابقت ندارد'); return; }
   if (window.JC_SYNC) {
-    try { await api('/api/password', { old: cp, nw: np }); } catch (e) { toast(e.message); return; }
+    try { await api('/api/password', { old: toEn(curPass), nw: np }); } catch (e) { toast(e.message); return; }
     toast('رمز عبور تغییر کرد ✓');
     mutate(db => notifyUser(db, CUR, 'system', '🔐 **رمز عبور شما تغییر کرد.**\nاگر این کار را انجام نداده‌اید، فوراً رمز را تغییر دهید و نشست‌های دیگر را از بخش «دستگاه‌ها» پایان دهید.'));
     return;
@@ -3729,9 +3822,9 @@ function adminContent(t) {
     if (q) users = users.filter(u => u.name.toLowerCase().includes(q) || (nq && u.id.includes(nq)));
     users.sort((a, b) => b.created - a.created);
     const restricted = u => Object.keys(u.restrict || {}).filter(k => u.restrict[k] > Date.now());
-    const row = u => { const chats = DB.chats.filter(c => c.members.includes(u.id)).length; const r = restricted(u); return `<tr><td><div class="cell-user">${userAvatar(u)}<div><b>${esc(u.name)}${isAdminUser(u) ? ' <span class="badge-inline">مدیر</span>' : ''}${u.shameUntil > Date.now() ? ' <span class="shame-badge">شکست خورده</span>' : ''}</b><span>${isOnline(u) ? 'آنلاین' : 'آفلاین'}</span></div></div></td><td class="ltr">${esc(u.id)}</td><td>${fmtMoney(u.wallet.balance)}</td><td>${isBanned(u) ? `<span class="status-pill bad">بن ${u.bannedUntil >= FOREVER ? 'دائمی' : 'تا ' + fmtDay(u.bannedUntil)}</span>` : '<span class="status-pill ok">فعال</span>'}${r.length ? ` <span class="status-pill warn">${fa(r.length)} محدودیت</span>` : ''}</td>
-        <td><div class="actions">${u.id !== ADMIN_ID ? `<button class="ibtn" data-act="admin-ghost" data-id="${u.id}" title="ورود روح">${icon('ghost')}</button><button class="ibtn" data-act="admin-msg" data-id="${u.id}" title="ارسال پیام">${icon('msg')}</button><button class="ibtn" data-act="admin-wallet" data-id="${u.id}" title="کیف پول">${icon('wallet')}</button><button class="ibtn" data-act="admin-restrict" data-id="${u.id}" title="محدودیت‌ها">${icon('lock')}</button><button class="ibtn ${isBanned(u) ? '' : 'danger'}" data-act="admin-ban" data-id="${u.id}" title="${isBanned(u) ? 'رفع بن' : 'بن'}">${icon(isBanned(u) ? 'checkc' : 'ban')}</button><button class="ibtn danger" data-act="admin-del-user" data-id="${u.id}" title="حذف حساب">${icon('trash')}</button>` : '<span class="muted-text" style="font-size:12px">مدیر اصلی</span>'}</div></td></tr>`; };
-    const card = u => { const chats = DB.chats.filter(c => c.members.includes(u.id)).length; const r = restricted(u); return `<div class="m-card"><div class="top">${userAvatar(u)}<div style="flex:1;min-width:0"><b>${esc(u.name)}${isAdminUser(u) ? ' <span class="badge-inline">مدیر</span>' : ''}</b><div class="muted-text ltr" style="text-align:right;font-size:12.5px">ID ${esc(u.id)}</div></div>${isBanned(u) ? '<span class="status-pill bad">بن</span>' : '<span class="status-pill ok">فعال</span>'}</div><div class="meta"><span>${isOnline(u) ? 'آنلاین' : 'آفلاین'}</span><span>عضویت: ${fmtDay(u.created)}</span><span>${fa(chats)} گفتگو</span><span>${fmtMoney(u.wallet.balance)} تومان</span>${r.length ? `<span class="status-pill warn">${fa(r.length)} محدودیت</span>` : ''}</div>${u.id !== ADMIN_ID ? `<div class="acts"><button class="btn ghost sm" data-act="admin-ghost" data-id="${u.id}">ورود روح</button><button class="btn ghost sm" data-act="admin-msg" data-id="${u.id}">پیام</button><button class="btn ghost sm" data-act="admin-wallet" data-id="${u.id}">کیف پول</button><button class="btn ghost sm" data-act="admin-restrict" data-id="${u.id}">محدودیت‌ها</button><button class="btn ghost sm" data-act="admin-ban" data-id="${u.id}">${isBanned(u) ? 'رفع بن' : 'بن'}</button><button class="btn danger sm" data-act="admin-del-user" data-id="${u.id}">حذف</button></div>` : ''}</div>`; };
+    const row = u => { const chats = DB.chats.filter(c => c.members.includes(u.id)).length; const r = restricted(u); return `<tr><td><div class="cell-user">${userAvatar(u)}<div><b>${esc(u.name)}${isAdminUser(u) ? ' <span class="badge-inline">مدیر</span>' : ''}${u.shameUntil > Date.now() ? ' <span class="shame-badge">شکست خورده</span>' : ''}</b><span>${isOnline(u) ? 'آنلاین' : 'آفلاین'}</span></div></div></td><td class="ltr">${esc(u.id)}</td><td>${fmtMoney(u.wallet.balance)}</td><td>${isBanned(u) ? `<span class="status-pill bad">بن ${u.bannedUntil >= FOREVER ? 'دائمی' : 'تا ' + fmtDay(u.bannedUntil)}</span>` : '<span class="status-pill ok">فعال</span>'}${r.length ? ` <span class="status-pill warn">${fa(r.length)} محدودیت</span>` : ''}${isPremium(u) && u.id !== ADMIN_ID ? ` <span class="status-pill prem">پریمیوم</span>` : ''}</td>
+        <td><div class="actions">${u.id !== ADMIN_ID ? `<button class="ibtn" data-act="admin-ghost" data-id="${u.id}" title="ورود روح">${icon('ghost')}</button><button class="ibtn" data-act="admin-msg" data-id="${u.id}" title="ارسال پیام">${icon('msg')}</button><button class="ibtn" data-act="admin-wallet" data-id="${u.id}" title="کیف پول">${icon('wallet')}</button>${u.id !== ADMIN_ID ? `<button class="ibtn ${isPremium(u) ? 'gold' : ''}" data-act="admin-premium" data-id="${u.id}" title="${isPremium(u) ? 'پریمیوم تا ' + fmtDay(u.premiumUntil) + ' — تغییر' : 'دادن پریمیوم'}">${icon('crown')}</button>` : ''}<button class="ibtn" data-act="admin-restrict" data-id="${u.id}" title="محدودیت‌ها">${icon('lock')}</button><button class="ibtn ${isBanned(u) ? '' : 'danger'}" data-act="admin-ban" data-id="${u.id}" title="${isBanned(u) ? 'رفع بن' : 'بن'}">${icon(isBanned(u) ? 'checkc' : 'ban')}</button><button class="ibtn danger" data-act="admin-del-user" data-id="${u.id}" title="حذف حساب">${icon('trash')}</button>` : '<span class="muted-text" style="font-size:12px">مدیر اصلی</span>'}</div></td></tr>`; };
+    const card = u => { const chats = DB.chats.filter(c => c.members.includes(u.id)).length; const r = restricted(u); return `<div class="m-card"><div class="top">${userAvatar(u)}<div style="flex:1;min-width:0"><b>${esc(u.name)}${isAdminUser(u) ? ' <span class="badge-inline">مدیر</span>' : ''}</b><div class="muted-text ltr" style="text-align:right;font-size:12.5px">ID ${esc(u.id)}</div></div>${isBanned(u) ? '<span class="status-pill bad">بن</span>' : '<span class="status-pill ok">فعال</span>'}</div><div class="meta"><span>${isOnline(u) ? 'آنلاین' : 'آفلاین'}</span><span>عضویت: ${fmtDay(u.created)}</span><span>${fa(chats)} گفتگو</span><span>${fmtMoney(u.wallet.balance)} تومان</span>${r.length ? `<span class="status-pill warn">${fa(r.length)} محدودیت</span>` : ''}</div>${u.id !== ADMIN_ID ? `<div class="acts"><button class="btn ghost sm" data-act="admin-ghost" data-id="${u.id}">ورود روح</button><button class="btn ghost sm" data-act="admin-msg" data-id="${u.id}">پیام</button><button class="btn ghost sm" data-act="admin-wallet" data-id="${u.id}">کیف پول</button><button class="btn ghost sm" data-act="admin-premium" data-id="${u.id}">${isPremium(u) ? 'پریمیوم ✓' : 'پریمیوم'}</button><button class="btn ghost sm" data-act="admin-restrict" data-id="${u.id}">محدودیت‌ها</button><button class="btn ghost sm" data-act="admin-ban" data-id="${u.id}">${isBanned(u) ? 'رفع بن' : 'بن'}</button><button class="btn danger sm" data-act="admin-del-user" data-id="${u.id}">حذف</button></div>` : ''}</div>`; };
     return `<h2 class="admin-h1">کاربران <small>${fa(allUsers().length)} حساب ثبت‌شده</small></h2>
       <div class="admin-toolbar"><div class="search-wrap">${icon('search', 'sm')}<input id="admin-search" placeholder="جست‌وجو با نام یا شناسه" value="${esc(adminQ)}"></div></div>
       <div class="tbl-wrap hide-sm"><table class="tbl"><thead><tr><th>کاربر</th><th>شناسه</th><th>کیف پول</th><th>وضعیت</th><th></th></tr></thead><tbody>${users.map(row).join('')}</tbody></table></div>
@@ -3779,8 +3872,9 @@ function adminContent(t) {
     const sum = k => tx.filter(x => x.type === k).reduce((a, x) => a + Math.abs(x.amount), 0);
     const txName = { earn: 'کسب از پیام', reward: 'جایزهٔ نشان', attack: 'حمله', slot: 'ظرفیت', deposit: 'واریز مدیریت' };
     return `<h2 class="admin-h1">مالی <small>کیف پول کاربران و گردش تومان</small></h2>
-      <div class="stats">${[['wallet', fmtMoney(total), 'موجودی کل'], ['download', fmtMoney(sum('deposit')), 'واریز مدیریت'], ['earn', fmtMoney(sum('earn')), 'کسب از پیام'], ['swords', fmtMoney(sum('attack')), 'هزینهٔ حمله'], ['bolt', fmtMoney(sum('reward')), 'جایزه‌ها']].map(([ic, n, l]) => `<div class="stat">${icon(ic)}<div><b>${n}</b><span>${l}</span></div></div>`).join('')}</div>
+      <div class="stats">${[['wallet', fmtMoney(total), 'موجودی کل'], ['download', fmtMoney(sum('deposit')), 'واریز مدیریت'], ['earn', fmtMoney(sum('earn')), 'کسب از پیام'], ['swords', fmtMoney(sum('attack')), 'هزینهٔ حمله'], ['bolt', fmtMoney(sum('reward')), 'جایزه‌ها'], ['crown', fmtMoney(sum('premium')), 'فروش پریمیوم']].map(([ic, n, l]) => `<div class="stat">${icon(ic)}<div><b>${n}</b><span>${l}</span></div></div>`).join('')}</div>
       <div class="panel-card"><h4>واریز به کاربر</h4><div style="display:flex;gap:8px;flex-wrap:wrap"><select class="input" id="dep-user" style="flex:1;min-width:160px">${users.filter(u => u.id !== ADMIN_ID).map(u => `<option value="${u.id}">${esc(u.name)} (${esc(u.id)})</option>`).join('')}</select><input class="input ltr" id="dep-amount" type="number" min="1" placeholder="مبلغ (تومان)" style="width:140px"><input class="input" id="dep-note" placeholder="توضیح (اختیاری)" style="flex:1;min-width:140px"><button class="btn" data-act="admin-deposit">واریز</button></div></div>
+      <div class="panel-card"><h4>قیمت پریمیوم</h4><p class="muted-text">کاربران پریمیوم را با تومانِ کیف پول می‌خرند (30 روز). 0 یعنی رایگان.</p><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="input ltr" id="site-premium" type="number" min="0" max="10000000" value="${DB.site.premiumPrice ?? 50000}" style="width:150px"><span>تومان</span><button class="btn sm" data-act="site-save-premium">ذخیره</button></div></div>
       <div class="panel-card"><h4>آخرین گردش‌ها</h4>${tx.length ? tx.slice(0, 40).map(x => `<div class="row" style="padding:6px 0"><div class="r-main"><span class="r-title">${esc(x.user.name)} — ${txName[x.type] || x.type}</span><span class="r-sub">${esc(x.note || '')} · ${fmtDay(x.date)} ${fmtTime(x.date)}</span></div><b class="tx-amt ${x.amount > 0 ? 'pos' : 'neg'}">${x.amount > 0 ? '+' : ''}${fmtMoney(x.amount)}</b></div>`).join('') : '<p class="muted-text">گردشی ثبت نشده</p>'}</div>`;
   }
   if (t === 'attacks') {
@@ -3792,7 +3886,7 @@ function adminContent(t) {
     return `<h2 class="admin-h1">دستیار هوشمند <small>مدیریت حساب دستیار و سقف پیام‌ها</small></h2>
       <div class="panel-card"><div style="display:flex;align-items:center;gap:12px">${userAvatar(userById(AI_ID), 'lg')}<div><b style="font-size:16px">دستیار هوشمند</b><div class="muted-text" style="font-size:13px">حساب رسمی بدون شناسه؛ در گروه‌ها مدیر خودکار و مجری دستورات</div></div></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn ghost" data-act="admin-ghost" data-id="ai">${icon('ghost', 'sm')} ورود روح به حساب دستیار</button><button class="btn ghost" data-act="open-ai">${icon('msg', 'sm')} گفتگو با دستیار</button></div></div>
       <div class="panel-card"><h4>سقف پیام برای کاربران عادی</h4><p class="muted-text">مدیر سایت نامحدود است.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input class="input ltr" id="ai-permin" type="number" min="1" value="${DB.site.aiPerMin}" style="width:130px" title="پیام در دقیقه"><span style="align-self:center">پیام در دقیقه</span><input class="input ltr" id="ai-perday" type="number" min="1" value="${DB.site.aiPerDay}" style="width:130px"><span style="align-self:center">پیام در روز</span><button class="btn sm" data-act="ai-limits-save">ذخیره</button></div></div>
-      <div class="panel-card"><h4>مغز دستیار</h4><p class="muted-text" style="margin:0">دستیار با مدل زبانی متصل به سرور پاسخ می‌دهد ${DB.site.aiOnline === false ? '<b class="status-pill warn">(الان غیرفعال: کلید روی سرور تنظیم نشده)</b>' : '<span class="status-pill ok">فعال</span>'}؛ کلیدها فقط در تنظیمات محرمانهٔ سرور هستند و هرگز داخل کد برنامه قرار نمی‌گیرند.</p></div>`;
+      <div class="panel-card"><h4>مغز دستیار (Agnes)</h4><p class="muted-text" style="margin:0 0 8px">دستیار با کلیدهای هوش مصنوعی Agnes که فقط در تنظیمات محرمانهٔ سرور نگهداری می‌شوند پاسخ می‌دهد؛ کلیدها هرگز داخل کد برنامه قرار نمی‌گیرند.</p><div id="ai-status" class="muted-text" style="font-size:13px">در حال دریافت وضعیت…</div></div>`;
   }
   return `<h2 class="admin-h1">تنظیمات سایت <small>تنظیمات کلی جهان چهارم</small></h2>
     <div class="panel-card"><h4>امنیت ورود مدیر</h4><p class="muted-text">جملهٔ امنیتی که پس از رمز عبور از شما پرسیده می‌شود.</p><div class="input" style="display:flex;align-items:center;gap:8px;color:var(--text2)"><span style="flex:1" class="muted-text">•••••••••••• (برای امنیت نمایش داده نمی‌شود)</span><button class="btn ghost sm" data-act="admin-phrase">تغییر</button></div></div>
@@ -3942,7 +4036,9 @@ function bindGlobal() {
       case 'folder-edit': openFolderDialog(foldersOf(CUR).find(f => f.id === id)); return;
       case 'folder-del': { const f = foldersOf(CUR).find(x => x.id === id); if (f && await confirmDialog('حذف پوشه', `پوشهٔ «${f.name}» حذف می‌شود (گفتگوها باقی می‌مانند).`, 'حذف', true)) { mutate(db => { db.folders[CUR] = db.folders[CUR].filter(x => x.id !== id); }); if (state.folder === id) state.folder = null; renderFolderTabs(); renderChatList(); nav.render(); } return; }
       case 'exit-ghost': exitGhost(); return;
-      case 'buy-slot': buySlot(el.dataset.type); return;
+      case 'buy-premium': buyPremium(); return;
+      case 'admin-premium': { const uid2 = el.dataset.id; const v = await promptDialog('پریمیوم', 'چند روز پریمیوم داده شود؟ (0 = پایان پریمیوم)', { placeholder: 'مثلاً 30', okLabel: 'ثبت' }); if (v === null || v === '') return; const days = Math.round(+toEn(v)); if (!(days >= 0 && days <= 3650)) { toast('عدد درست وارد کنید (0 تا 3650)'); return; } if (window.JC_SYNC) { adminApi('/api/admin/premium', { id: uid2, days }).then(d => { toast(d.message); nav.render(); }).catch(e => toast(e.message)); return; } mutate(db => { const x = db.users.find(y => y.id === uid2); if (!x) return; x.premiumUntil = days ? Math.max(Date.now(), x.premiumUntil || 0) + days * DAY : 0; notifyUser(db, uid2, 'wallet', days ? '💎 **' + fa(days) + ' روز پریمیوم** توسط مدیریت سایت به حساب شما اضافه شد.' : '💎 اشتراک پریمیوم شما توسط مدیریت سایت پایان یافت.'); }); nav.render(); toast(days ? fa(days) + ' روز پریمیوم داده شد' : 'پریمیوم پایان یافت'); return; }
+      case 'site-save-premium': { const v = Math.round(+$('#site-premium').value); if (!(v >= 0 && v <= 10000000)) { toast('عدد درست وارد کنید'); return; } if (window.JC_SYNC) { adminApi('/api/admin/site', { premiumPrice: v }).then(() => { DB.site.premiumPrice = v; if (SYNC.mirror) SYNC.mirror.site = j(DB.site); toast('ذخیره شد ✓'); }).catch(e => toast(e.message)); return; } mutate(db => { db.site.premiumPrice = v; }); toast('ذخیره شد ✓'); return; }
       case 'md-toggle': { const tb = $('#md-toolbar'); if (tb) tb.classList.toggle('hidden'); return; }
       case 'send-photo': { const url = await pickFromGallery(1280); if (url) doSend({ photo: url }); return; }
       case 'send-poll': openPollComposer(); return;
@@ -4005,7 +4101,7 @@ function bindGlobal() {
       case 'open-settings': closeDrawer(); nav.push({ page: 'settings' }); return;
       case 'open-un': closeDrawer(); if (!isMember(chatById(id), CUR)) { toast('شما عضو این گفتگو نیستید'); return; } nav.reset([{ page: 'chat', id: UN_CHANNEL }]); return;
       case 'open-admin': closeDrawer(); adminTab = 'overview'; adminQ = ''; nav.push({ page: 'admin', tab: 'overview' }); return;
-      case 'admin-tab': adminTab = el.dataset.tab; adminQ = ''; nav.replace({ page: 'admin', tab: adminTab }); return;
+      case 'admin-tab': adminTab = el.dataset.tab; adminQ = ''; nav.replace({ page: 'admin', tab: adminTab }); if (adminTab === 'ai') setTimeout(loadAiStatus, 0); return;
       case 'admin-tab-go': adminTab = el.dataset.tab; adminQ = ''; nav.replace({ page: 'admin', tab: adminTab }); return;
       case 'admin-user': adminUserModal(id); return;
       case 'admin-msg': nav.push({ page: 'chat', id: ensurePrivateChat(ADMIN_ID, id) }); return;
@@ -4870,6 +4966,76 @@ renderOpenChat = function () {
   }
   return __renderOpenChatV4();
 };
+'use strict';
+/* ================= نسخهٔ ۴.۱ — تم‌های کامل، فونت‌های فارسی، پریمیوم =================
+   پنج تم کامل که رنگ‌هایشان از پالت‌های پیام‌رسان سروش‌پلاس (فایل‌های asptheme) الگوبرداری شده
+   و سه فونت فارسی متن‌باز (وزیرمتن، ساحل، استعداد) که به‌صورت جداگانه از سایت بارگیری می‌شوند.
+   پریمیوم: خرید با کیف پول (سمت سرور اعتبارسنجی می‌شود)؛ در حالت آفلاین همین منطق روی دادهٔ محلی اعمال می‌شود. */
+
+const FULL_THEMES = [
+  { key: 'sday', name: 'روز', dark: false, solid: true, bar: '#ffffff', in: '#f0f0f0', out: '#2d7ed5', wall: '#f7f8fa' },
+  { key: 'sarctic', name: 'آرکتیک', dark: false, solid: true, bar: '#ffffff', in: '#ffffff', out: '#3490eb', wall: '#d8e4f3' },
+  { key: 'sblue', name: 'حباب آبی', dark: false, solid: false, bar: '#ffffff', in: '#ffffff', out: '#e6f2fc', wall: '#5390d1' },
+  { key: 'sdarkblue', name: 'سرمه‌ای', dark: true, solid: true, bar: '#131315', in: '#303136', out: '#4f94f3', wall: '#131315' },
+  { key: 'snight', name: 'شب', dark: true, solid: true, bar: '#232326', in: '#1f2123', out: '#366caf', wall: '#0f0f10' },
+];
+/* [کلید، نام، نام خانوادهٔ فونت] */
+const APP_FONTS = [['', 'پیش‌فرض گوشی', ''], ['vazirmatn', 'وزیرمتن', 'Vazirmatn'], ['sahel', 'ساحل', 'Sahel'], ['estedad', 'استعداد', 'Estedad']];
+function fullThemeOf(key) { return FULL_THEMES.find(t => t.key === key) || null; }
+
+/* ---------- فونت‌ها: بارگیری تنبل فقط وقتی انتخاب شوند (یا صفحهٔ ظاهر باز شود) ---------- */
+function fontBase() { return /^https?:$/.test(location.protocol) ? location.origin + '/fonts/' : ''; }
+function ensureFont(key) {
+  if (!key || !fontBase() || document.getElementById('font-' + key)) return;
+  const f = APP_FONTS.find(x => x[0] === key); if (!f) return;
+  const st = document.createElement('style'); st.id = 'font-' + key;
+  st.textContent = `@font-face{font-family:"${f[2]}";src:url("${fontBase()}${key}-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}`
+    + `@font-face{font-family:"${f[2]}";src:url("${fontBase()}${key}-semibold.woff2") format("woff2");font-weight:600 900;font-style:normal;font-display:swap}`;
+  document.head.appendChild(st);
+}
+function ensureAllFonts() { if (fontBase()) APP_FONTS.forEach(f => ensureFont(f[0])); }
+
+/* ---------- اعمال ظاهر: تم کامل یا حالت روشن/تیره + پالت + فونت ---------- */
+applyAppearance = function () {
+  const me = userById(CUR);
+  const s = me ? (getSettings(me) || defaultSettings()) : defaultSettings();
+  const html = document.documentElement;
+  const tf = fullThemeOf(s.theme);
+  const dark = tf ? tf.dark : (s.theme === 'dark' || (s.theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches));
+  html.dataset.theme = dark ? 'dark' : 'light';
+  if (tf) html.dataset.themeFull = tf.key; else delete html.dataset.themeFull;
+  if (tf && tf.solid) html.dataset.bubbleSolid = '1'; else delete html.dataset.bubbleSolid;
+  html.dataset.fontsize = s.fontSize;
+  html.dataset.anim = (s.anim && !s.powerSave) ? 'on' : 'off';
+  html.dataset.palette = s.palette || 'ocean';
+  const font = APP_FONTS.some(f => f[0] === s.font) ? s.font : '';
+  html.dataset.font = font;
+  if (font) ensureFont(font);
+  const meta = $('meta[name="theme-color"]');
+  if (meta) meta.content = tf ? (tf.dark ? tf.bar : '#ffffff') : (dark ? '#1f2a36' : '#ffffff');
+  try { if (window.JCAndroid && JCAndroid.setStatusBar) JCAndroid.setStatusBar(dark); } catch (e) { }
+};
+
+/* ---------- صفحهٔ ظاهر: پیش‌نمایش فونت‌ها را هم بارگیری کن ---------- */
+const __pageSettings = pageSettings;
+pageSettings = function (sub) {
+  if (sub === 'appearance') setTimeout(ensureAllFonts, 30);
+  return __pageSettings(sub);
+};
+
+/* ---------- پنل مدیریت: وضعیت هوش مصنوعی Agnes (بدون نمایش کلیدها) ---------- */
+async function loadAiStatus() {
+  const el = document.getElementById('ai-status'); if (!el) return;
+  if (!V4.online()) { el.textContent = 'در حالت آفلاین، دستیار به اینترنت وصل نیست.'; return; }
+  try {
+    const d = await adminApi('/api/admin/ai-status');
+    el.innerHTML = `ارائه‌دهنده: <b>Agnes</b> · مدل: <b class="ltr">${esc(d.model || '—')}</b>${d.fallback ? ` (جایگزین: <span class="ltr">${esc(d.fallback)}</span>)` : ''} · کلیدهای فعال: <b>${fa(d.keys)}</b>${d.dead ? ` (${fa(d.dead)} غیرفعال)` : ''} · پاسخ‌های موفق: <b>${fa(d.calls)}</b>${d.fails ? ` · ناموفق: ${fa(d.fails)}` : ''}`
+      + (d.keys ? ' <span class="status-pill ok">متصل</span>' : ' <span class="status-pill warn">کلیدی روی سرور تنظیم نشده</span>');
+  } catch (e) { el.textContent = 'وضعیت در دسترس نیست: ' + (e.message || ''); }
+}
+
+const __pageAdmin = pageAdmin;
+pageAdmin = function (tab) { const out = __pageAdmin.apply(this, arguments); if ((tab || adminTab) === 'ai') setTimeout(loadAiStatus, 0); return out; };
 'use strict';
 /* ================= شروع برنامه ================= */
 (async function boot() {
